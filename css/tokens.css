@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Crisp-LaDew Fire Protection — Central Design Tokens (R2 Locked)
+   ========================================================================== */
+:root {
+  /* Core Brand Colors */
+  --brand: #0a0356;          /* Crisp-LaDew Deep Navy */
+  --brand-dark: #06023a;     /* Midnight Navy */
+  --brand-soft: #17126e;     /* Elevated Navy */
+  --accent: #c60000;         /* WCAG AA Action Dark Red (>=5.9:1 on light, 6.47:1 w/ white) */
+  --accent-hover: #9e0000;   /* Deeper Red Hover */
+  --accent-bright: #e2383f;  /* Brand Badge Red (decorative accents & swatches only) */
+  --amber: #f9a120;          /* Safety Amber (high-contrast on dark navy/ink) */
+
+  /* Architectural Neutrals */
+  --ink: #0d1321;
+  --slate: #1c2538;
+  --slate-mid: #334155;
+  --muted: #475569;
+  --paper: #f6f5f1;
+  --paper-alt: #eceae3;
+  --surface: #ffffff;
+  --border: #dcd9d0;
+  --border-dark: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --font-display: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Foundation Type Scale (18px mobile -> 20px desktop >=1024px; >=14px minimum labels) */
+  --text-xs: 0.875rem;       /* 14px minimum */
+  --text-sm: 0.9375rem;      /* 15px */
+  --text-base: 1.125rem;     /* 18px mobile */
+  --text-lg: 1.25rem;        /* 20px lead */
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.85rem, 2.8vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 4vw, 3.35rem);
+  --text-hero: clamp(2.55rem, 5vw, 4.5rem);
+
+  /* Wide Architectural Wrap & Air */
+  --wrap-max: 1520px;
+  --wrap-measure: 800px;
+  --gutter: max(24px, clamp(1.5rem, 3.5vw, 3rem));
+  --band-py: clamp(4.5rem, 8vw, 7.5rem);
+  --band-py-sm: clamp(3rem, 5vw, 4.5rem);
+
+  /* Depth & Motion */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 18px 60px rgba(10, 3, 86, 0.08);
+  --shadow-deep: 0 24px 80px rgba(13, 19, 33, 0.22);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-base: 320ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-base: 1.25rem;    /* 20px desktop lock */
+    --text-lg: 1.35rem;
+  }
+}

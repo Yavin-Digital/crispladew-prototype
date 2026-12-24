@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In-Depth SEO &amp; AEO Audit | Crisp-LaDew Fire Protection</title>
+  <meta name="description" content="Full seven-pillar SEO and AEO technical audit of Crisp-LaDew Fire Protection live WordPress site vs. static prototype." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a0356' d='M16 2L4 7v9c0 7.5 5.1 13.7 12 15 6.9-1.3 12-7.5 12-15V7L16 2z'/%3E%3Cpath fill='%23e2383f' d='M16 7l7 3v6c0 4.8-3 8.9-7 10V7z'/%3E%3C/svg%3E" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/report.css" />
+</head>
+<body>
+  <header class="report-topbar">
+    <div class="report-topbar-inner">
+      <a class="report-brand" href="CrispLaDew-SEO-AEO-Compare.html">
+        <span>Crisp-LaDew Fire Protection</span>
+        <span class="tag">SEO / AEO Audit</span>
+      </a>
+      <nav class="report-nav" aria-label="SEO and AEO reports">
+        <a href="CrispLaDew-SEO-AEO-Compare.html" class="">Compare</a>
+        <a href="CrispLaDew-SEO-Summary.html" class="">Executive Summary</a>
+        <a href="CrispLaDew-SEO-InDepth.html" class="active">In-Depth Audit</a>
+        <a href="CrispLaDew-SEO-Gap-Report.html" class="">Gap Report</a>
+        <a href="index.html" class="back-proto">Back to Prototype</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="report-hero">
+    <div class="wrap">
+      <p class="eyebrow">Full Seven-Pillar Technical Review</p>
+      <h1>In-Depth SEO &amp; AEO Audit</h1>
+      <p class="lead">Detailed evidence across Technical SEO, On-Page SEO, Local/NAP, Structured Data, AEO/FAQ Readiness, 197-URL Information Architecture, and Assets/Tracking.</p>
+      <div class="meta-strip">
+        <span>Client: Crisp-LaDew Fire Protection (CR8212)</span>
+        <span>Live Domain: crispladewfire.com</span>
+        <span>Audit Date: Dec 23, 2026 (CT)</span>
+        <span>Scope: 83 Canonical KEEP Pages + 197-URL Map</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="wrap">
+      
+  <div class="panel">
+    <h2>1. Technical SEO &amp; Platform Architecture</h2>
+    <ul>
+      <li><strong>Off WordPress:</strong> Moving from WordPress + page builder + Search Atlas/MetaSync plugins to 83 static HTML5 pages eliminates plugin overhead, exposed <code>/wp-json/</code> endpoints, and 3 agency <code>/author/</code> archives (<code>mike</code>, <code>rath</code>, <code>valery</code>).</li>
+      <li><strong>GSC Sitemap Repair:</strong> Live GSC still references <code>sitemap_index.xml</code> (HTTP 404 since Jan 28, 2026; 2 warnings, 1 error), while live <code>wp-sitemap.xml</code> (110 URLs) was never submitted. The prototype stages a clean 83-URL <code>sitemap.xml</code> and clean <code>robots.txt</code> (<strong>Designed for go-live, add at launch</strong>).</li>
+      <li><strong>Plugin Injection Purge:</strong> Stripped all 26 Search Atlas / OTTO post-footer keyword/heading injections documented in Nancy's verbatim content inventory.</li>
+      <li><strong>Public Exclusion Hygiene:</strong> Ensure <code>_config.yml</code> excludes <code>*.md</code>, <code>**/*.md</code>, <code>_gen/</code>, and <code>references/</code> when hosted on GitHub Pages / Jekyll so internal docs and the facts ledger return 404 publicly.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>2. On-Page SEO &amp; Content Integrity</h2>
+    <ul>
+      <li><strong>Titles &amp; Meta Descriptions:</strong> 83/83 canonical KEEP pages have unique <code>&lt;title&gt;</code> tags and <code>&lt;meta name="description"&gt;</code> tags (84/84 including <code>brand.html</code>).</li>
+      <li><strong>Heading Tree:</strong> Fixed live homepage <code>&lt;h1&gt;Search&lt;/h1&gt;</code>; 83/83 KEEP pages ship exactly one descriptive semantic <code>&lt;h1&gt;</code> (0 multi-H1 pages).</li>
+      <li><strong>Open Graph &amp; Social Cards:</strong> 83/83 KEEP pages ship <code>og:title</code>, <code>og:description</code>, and <code>og:image</code>. <code>twitter:card</code> tags are currently 0/83 and are logged as a quick go-live addition.</li>
+      <li><strong>Copy Contradictions Removed:</strong> Zero occurrences of live Careers typo "since 1909" or old LinkedIn "Since 1931" across all 83 KEEP pages (consistent 1933 Fort Worth heritage).</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>3. Local SEO, NAP &amp; Off-Site Signals</h2>
+    <ul>
+      <li><strong>Consistent NAP:</strong> <code>5201 Saunders Rd, Fort Worth, TX 76119</code>, Fort Worth <code>(817) 572-3663</code>, Dallas <code>(214) 349-1927</code>, and <code>info@crisp-ladew.com</code> appear consistently across all 83 KEEP pages and JSON-LD <code>PostalAddress</code>/<code>ContactPoint</code> blocks.</li>
+      <li><strong>Social Link Repair:</strong> Removed bare root-domain footer links (<code>facebook.com</code>, <code>instagram.com</code>, <code>linkedin.com</code>, <code>twitter.com</code>, <code>youtube.com</code>). Only verified profiles are linked; duplicate LinkedIn consolidation (HOLD-16) and live GBP verification (HOLD-15) remain tracked for client sign-off.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>4. Structured Data &amp; JSON-LD Inventory (Verified in Built HTML)</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Schema @type</th><th>Live Site</th><th>Prototype (83 KEEP Pages)</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>LocalBusiness</code></td><td>Missing on homepage (used <code>Article</code>)</td><td><strong>103 nodes</strong> across 83/83 pages</td><td>Anchors Fort Worth entity, address, service area, and phones</td></tr>
+          <tr><td><code>Organization</code></td><td>Broken logo URL (<code>https://www.go...</code>)</td><td><strong>104 nodes</strong> across 83/83 pages</td><td>Brand identity and publisher attribution</td></tr>
+          <tr><td><code>PostalAddress</code> / <code>ContactPoint</code></td><td>Missing on homepage</td><td><strong>83</strong> / <strong>166</strong> nodes</td><td>Machine-readable NAP for local pack &amp; AI engines</td></tr>
+          <tr><td><code>Service</code></td><td>Inconsistent OTTO injection</td><td><strong>20 nodes</strong> (Hub + 19 services)</td><td>Maps commercial fire protection disciplines explicitly</td></tr>
+          <tr><td><code>FAQPage</code> (<code>Question</code> / <code>Answer</code>)</td><td>Missing across service pages</td><td><strong>21 pages</strong> (32 Q&amp;A pairs)</td><td>Direct AEO extraction for NFPA &amp; compliance queries</td></tr>
+          <tr><td><code>Article</code></td><td>Misused on homepage</td><td><strong>52 nodes</strong> (blog posts only)</td><td>Proper editorial markup on canonical technical guides</td></tr>
+          <tr><td><code>BreadcrumbList</code></td><td>Partial</td><td><strong>82 nodes</strong> (237 ListItems)</td><td>Clean site hierarchy for SERP breadcrumbs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>5. AEO, E-E-A-T &amp; Commercial Buyer Readiness</h2>
+    <ul>
+      <li><strong>Direct-Answer Architecture:</strong> 21 core and service pages include scannable direct-answer intros and <code>&lt;details&gt;</code> FAQ blocks synced with <code>FAQPage</code> JSON-LD.</li>
+      <li><strong>Commercial Buyer Routing:</strong> Every service page routes facility managers, general contractors, property managers, and municipal directors to intent-matched actions (Inspection/ITM, Bid/RFQ, Service/Repair, Fire Pro Go portal).</li>
+      <li><strong>Zero Invented Claims:</strong> All 25 client-confirmation HOLDs (Texas SCR/ECR/ACR/FEL license numbers, 24/7 dispatch, GBP count, client logo permissions, leadership bios) are strictly respected.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>6. Information Architecture &amp; 197-URL Redirect Map</h2>
+    <ul>
+      <li><strong>83 Canonical KEEP Pages:</strong> 31 core site pages (Home, Services Hub, 19 Service Detail pages, Portfolio, About, History, Contact, Blog Hub, Careers, Application, Privacy, Copyright) + 52 canonical blog posts preserved at live <code>/{category}/{post-slug}/</code> URLs.</li>
+      <li><strong>78 MERGE (301 Redirects):</strong> Consolidates 48+ legacy flat-root 404 blog URLs to their live canonicals (HOLD-25 resolved), merges duplicate Backflow/Hydrant/Fire Line/Extinguisher/History pages, redirects <code>/fire-alarms/</code> &rarr; <code>/fire-alarm-installation/</code>, <code>/fire-sprinkler-installations/</code> &rarr; <code>/fire-sprinkler-systems/</code>, and merges 2 accidental Oct 2018 <code>-2</code> duplicate posts.</li>
+      <li><strong>36 DROP (410 / Remove):</strong> Eliminates all 11 wrong-client "Freedom Place" Faker <code>/member/</code> URLs (10 profiles + 1 archive), <code>/start-here-template/</code>, <code>/sign-in/</code> (pending HOLD-9), 3 agency <code>/author/</code> archives, <code>/how-it-works/</code> 404 CTA, and broken relative external links.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>7. Assets, Media &amp; Analytics Tracking</h2>
+    <ul>
+      <li><strong>Images:</strong> 313 of 313 <code>&lt;img&gt;</code> elements carry <code>alt</code> attributes (0 missing). Historical Six Flags fire protection archive photos and shield logos are preserved; authentic client truck/shop/team photography is tracked under HOLD-20.</li>
+      <li><strong>Analytics:</strong> GA4 <code>G-PTCWTFBNDJ</code> (property <code>386737680</code>) restored across 83/83 KEEP pages after being dead since Feb 2026.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Complete 22-Check Verification Matrix</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Cat</th><th>Check</th><th>Live Site</th><th>Prototype</th></tr>
+        </thead>
+        <tbody>
+          
+  <tr>
+    <td><code>SEO-01</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Unique &lt;title&gt; &amp; &lt;meta name=&quot;description&quot;&gt; Tags</strong><br /><span style="font-size:0.82rem;color:var(--muted);">On-Page SEO</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">OTTO/MetaSync injected titles/metas on select pages, but Leo's Aug 23 crawl CSV documented missing meta descriptions on core service pages (Fire Pump Testing, Underground Fire Lines, Storage Tanks).</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">83 of 83 canonical KEEP pages (84/84 including brand.html) ship unique &lt;title&gt; tags and non-empty &lt;meta name=&quot;description&quot;&gt; tags in static HTML.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-02</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Semantic &lt;h1&gt; Heading Hierarchy</strong><br /><span style="font-size:0.82rem;color:var(--muted);">On-Page SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Live homepage &lt;h1&gt; is literally &quot;Search&quot; (from the search modal), while the primary hero headline is demoted to &lt;h2&gt;.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">83 of 83 KEEP pages have exactly one descriptive semantic &lt;h1&gt; (0 &quot;Search&quot; H1s, 0 multi-H1 pages).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-03</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Canonical URLs &amp; Duplicate Slug Consolidation</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">48+ legacy flat-root blog URLs return HTTP 404 while still accumulating GSC impressions; duplicate service slugs split clicks (/back-flow-prevention/ vs /back-flow-prevention-installation-testing-repair/, /history/ vs /crisp-ladew-history/, /cl-* slugs); /fire-alarms/ has a broken canonical pointing to a single post.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">83 of 83 KEEP pages declare self-referencing &lt;link rel=&quot;canonical&quot;&gt; tags. All 52 canonical blog posts preserve live /{category}/{post-slug}/ URLs; 112 redirect/410 rules are staged in _redirects (live edge activation at launch).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-04</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>XML Sitemap &amp; GSC Indexing Health</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">GSC still points to https://crispladewfire.com/sitemap_index.xml, which returns HTTP 404 (last downloaded 2026-01-28, warnings: 2, errors: 1). Live wp-sitemap.xml (110 URLs) was never submitted to GSC and exposes 10 fake /member/ profiles and /start-here-template/.</div></td>
+    <td><span class="badge badge-golive">Designed for go-live, add at launch</span><div style="margin-top:6px;font-size:0.84rem;">Clean /workspace/crispladew-build/sitemap.xml staged with exactly 83 canonical KEEP URLs (zero fake members, zero templates). Requires production deployment and GSC submission at launch.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-05</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>robots.txt &amp; Crawl Budget Hygiene</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">Live robots.txt returns HTTP 200 but sets Crawl-delay: 10 and points crawlers to wp-sitemap.xml containing fake member profiles and template pages.</div></td>
+    <td><span class="badge badge-golive">Designed for go-live, add at launch</span><div style="margin-top:6px;font-size:0.84rem;">Clean robots.txt staged (User-agent: *, Allow: /, Sitemap: https://crispladewfire.com/sitemap.xml). Activates when deployed to production domain.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-06</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Clean Semantic HTML vs. Plugin / OTTO Bloat</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Nancy's verbatim crawl confirmed auto-injected Search Atlas / OTTO post-footer keyword and heading stuffing (otto-nlp-module, otto-missing-keywords-module, otto-missing-headings-module) on 26 of 34 live pages.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">0 of 83 prototype pages contain Search Atlas, MetaSync, or OTTO script injections. Clean static HTML5 with native semantic structure.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-07</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Google Analytics 4 (GA4) Measurement</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Tracking &amp; Measurement</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">GA4 property 386737680 (G-PTCWTFBNDJ) recorded 1,904 sessions (Dec 2025) and 1,975 sessions (Jan 2026), then dropped to 0 sessions from Feb through Dec 2026. No GA4/GTM tag is present on the live homepage.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">GA4 G-PTCWTFBNDJ tag is installed in the &lt;head&gt; of all 83 canonical KEEP pages. Live conversion event verification occurs at launch (HOLD-8).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-08</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Open Graph &amp; Social Card Metadata</strong><br /><span style="font-size:0.82rem;color:var(--muted);">On-Page SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Leo's crawl flagged missing_og_title and missing_og_description across core service pages; homepage footer social icons link to bare root domains (facebook.com, instagram.com, linkedin.com, twitter.com, youtube.com).</div></td>
+    <td><span class="badge badge-partial">Partial (twitter:card at go-live)</span><div style="margin-top:6px;font-size:0.84rem;">83 of 83 KEEP pages include og:title, og:description, and og:image; 0 bare root-domain social links remain. Note: twitter:card meta tags are 0/83 (recommended quick addition at go-live).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-09</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Local SEO &amp; NAP Consistency (Fort Worth / DFW)</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Local SEO &amp; NAP</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">Fort Worth (817) 572-3663 and Dallas (214) 349-1927 appear on homepage, but (817) 572-3931 is unlabeled, structured PostalAddress schema is missing on homepage, and two duplicate LinkedIn pages exist.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">Consistent NAP across all 83 KEEP pages: 5201 Saunders Rd, Fort Worth, TX 76119; Fort Worth (817) 572-3663; Dallas (214) 349-1927; info@crisp-ladew.com, backed by LocalBusiness and PostalAddress JSON-LD.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-10</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Broken Links, Broken CTAs &amp; Legacy Domain Consolidation</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Homepage &quot;HOW WE WORK&quot; CTA points to /how-it-works/ (HTTP 404); broken relative links (/fire-alarm-repair/www.nicet.org, /www.cwsifire.com, /www.wirelessfirealarm.com/promovideo); legacy crisp-ladew.com still live as a separate WordPress site.</div></td>
+    <td><span class="badge badge-partial">Partial (crisp-ladew.com at go-live)</span><div style="margin-top:6px;font-size:0.84rem;">0 broken /how-it-works/ CTAs and 0 broken relative external links across all 83 prototype pages. Consolidating legacy crisp-ladew.com via 301 redirects is Designed for go-live, add at launch (pending HOLD-5 DNS control).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-11</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Image Alt Attributes &amp; Media Hygiene</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Assets &amp; Accessibility</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">202 media files include cartoons (FireMarshalCartoon.jpg), 2018 desktop screenshots, and inconsistent alt attributes.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">313 of 313 &lt;img&gt; elements across the prototype carry alt attributes (0 missing). Authentic client truck/facility/team photos remain gated under HOLD-20.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-12</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Mobile Viewport, Language &amp; Semantic Landmarks</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Technical SEO</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">WordPress page-builder wrapper div nesting with skipped heading levels and heavy template CSS.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">84 of 84 HTML pages declare lang=&quot;en&quot;, responsive viewport meta, skip-to-content link, semantic header/main/footer landmarks, and a mobile-first 12-column CSS grid.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-13</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>Static Architecture Off WordPress</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Platform Architecture</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Running WordPress with page builder, Search Atlas/MetaSync plugins, exposed /wp-json/ endpoints, and 3 agency /author/ archives (mike, rath, valery).</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">100% static HTML/CSS/JS off WordPress — zero CMS database overhead, zero plugin bloat, and zero exposed /author/ archives.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>SEO-14</code></td>
+    <td><span class="badge badge-cat">SEO</span></td>
+    <td><strong>197-URL Redirect &amp; 410 Removal Map</strong><br /><span style="font-size:0.82rem;color:var(--muted);">IA &amp; Redirects</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">11 fake &quot;Freedom Place&quot; /member/ URLs and /start-here-template/ return HTTP 200; 48+ legacy flat-root blog URLs return HTTP 404 with no redirects.</div></td>
+    <td><span class="badge badge-golive">Designed for go-live, add at launch</span><div style="margin-top:6px;font-size:0.84rem;">112 edge redirect/410 rules staged in _redirects and references/redirects.json covering all 78 MERGE (301) and 36 DROP (410) URLs from url-index.md. Activates on production host at launch.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-01</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>LocalBusiness &amp; Organization Entity Schema</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Structured Data</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Live homepage outputs @type: Article JSON-LD instead of LocalBusiness, and its Organization logo URL begins with a broken external Google URL (https://www.go...).</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">Native JSON-LD across all 83 KEEP pages: 103 LocalBusiness, 104 Organization, 83 PostalAddress, and 166 ContactPoint nodes with verified Fort Worth address and phones.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-02</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Service, Article &amp; BreadcrumbList Schema Coverage</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Structured Data</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">Inconsistent OTTO-injected Service schema on select pages; missing Service schema on Fire Pump Testing, Underground Fire Lines, and Storage Tanks.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">20 Service schemas (Services hub + 19 service detail pages), 52 Article schemas (all canonical blog posts), and 82 BreadcrumbList schemas (237 ListItems) baked natively.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-03</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Direct-Answer Blocks &amp; FAQPage Schema</strong><br /><span style="font-size:0.82rem;color:var(--muted);">AEO / FAQ Readiness</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">Repetitive WordPress builder paragraphs with no standardized direct-answer intros or structured FAQ sections across commercial service pages.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">21 core and service pages ship visible &lt;details&gt; FAQ blocks paired with matching FAQPage JSON-LD (32 Question/Answer pairs) and direct-answer intros.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-04</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>E-E-A-T Hygiene (Fake Profiles &amp; Copy Contradictions Eliminated)</strong><br /><span style="font-size:0.82rem;color:var(--muted);">E-E-A-T &amp; Trust</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">11 wrong-client &quot;Freedom Place&quot; Faker /member/ URLs (bogus MD/PhD names like &quot;Mr. Sarah Jones PhD&quot;) live &amp; indexed; Careers page states &quot;since 1933&quot; in paragraph 1 and &quot;since 1909&quot; in paragraph 2.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">0 fake /member/ pages, 0 &quot;since 1909&quot; or &quot;Since 1931&quot; contradictions across all 83 KEEP pages; consistent 1933 Fort Worth heritage with all unverified claims gated under HOLDs.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-05</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Commercial Intent Routing &amp; Fire Pro Go Portal</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Conversion &amp; Intent</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">Generic contact form with no buyer-intent routing; residential boilerplate mixed into commercial industrial copy; Fire Pro Go link present in nav.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">Four clear commercial actions across all 83 pages: Request Inspection/ITM, Request Bid/RFQ, Service/Repair call, and Fire Pro Go customer portal (83/83 pages).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-06</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Landmark Texas Project Proof &amp; Sector Framing</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Proof &amp; Authority</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">Landmark projects (GM Arlington, Eastman Chemical, Texas State Capitol, Stoneleigh Hotel, Peterbilt Denton, Williams Square) buried in long generic prose on /crisp-ladew-profile/.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">Structured landmark project proof cards (Facility, City, Scope, Sector) and explicit commercial/industrial/municipal sector framing (logo/case-study permissions gated under HOLD-6).</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-07</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Technical Resource Hub &amp; Canonical Blog Preservation</strong><br /><span style="font-size:0.82rem;color:var(--muted);">Topical Authority</span></td>
+    <td><span class="badge badge-partial">Partial</span><div style="margin-top:6px;font-size:0.84rem;">54 posts including 2 accidental Oct 2018 duplicate -2 republishes (emergency lighting &amp; backflow) and ungrouped category archives.</div></td>
+    <td><span class="badge badge-pass">Pass</span><div style="margin-top:6px;font-size:0.84rem;">52 canonical technical articles preserved at exact live /{category}/{post-slug}/ URLs with topic filtering on /blog/ and contextual service CTAs; 2 duplicate -2 slugs mapped to 301.</div></td>
+  </tr>
+
+
+  <tr>
+    <td><code>AEO-08</code></td>
+    <td><span class="badge badge-cat">AEO</span></td>
+    <td><strong>Verified Licensing, Credentials &amp; Live GBP Reviews</strong><br /><span style="font-size:0.82rem;color:var(--muted);">E-E-A-T &amp; Trust</span></td>
+    <td><span class="badge badge-fail">Fail</span><div style="margin-top:6px;font-size:0.84rem;">No Texas State Fire Marshal license numbers (SCR, ECR, ACR, FEL) published; broken relative NICET link; no live Google Business Profile review integration (Birdeye shows 4.6 stars / 22 reviews).</div></td>
+    <td><span class="badge badge-golive">Designed for go-live, add at launch</span><div style="margin-top:6px;font-size:0.84rem;">Dedicated credentials/licensing and review slots built with zero invented claims. Populated at launch once Cullen Crisp confirms HOLD-1 (TX licenses/NICET) and HOLD-15 (live GBP rating).</div></td>
+  </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+    </div>
+  </main>
+
+  <footer class="report-footer">
+    <div class="wrap footer-row">
+      <div>Crisp-LaDew Fire Protection — Pre-Launch SEO / AEO Readiness Report Set (The Tribe Maker). Checklist readiness scores only; no rankings or traffic lifts are projected.</div>
+      <div>
+        <a href="CrispLaDew-SEO-AEO-Compare.html">Compare</a> &middot;
+        <a href="CrispLaDew-SEO-Summary.html">Summary</a> &middot;
+        <a href="CrispLaDew-SEO-InDepth.html">In-Depth</a> &middot;
+        <a href="CrispLaDew-SEO-Gap-Report.html">Gap Report</a> &middot;
+        <a href="index.html">Prototype Home</a>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

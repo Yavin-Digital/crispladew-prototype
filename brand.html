@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crisp-LaDew Fire Protection — Brand Guide | The Tribe Maker</title>
+  <meta name="description" content="Official Brand Standards &amp; Visual Identity Guide for Crisp-LaDew Fire Protection Co. Inc., prepared by The Tribe Maker." />
+  <link rel="icon" type="image/png" href="img/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+    /* Top utility nav (screen only) */
+    .guide-nav {
+      background: var(--brand-dark);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      padding: 12px 0;
+      font-size: 0.85rem;
+    }
+    .guide-nav-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .guide-nav a { color: rgba(255,255,255,.88); text-decoration: none; font-weight: 600; }
+    .guide-nav a:hover { color: #fff; }
+    .guide-nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    /* 1. COVER CARD */
+    .cover-page {
+      padding: 48px 0 32px;
+    }
+    .cover-card {
+      background: linear-gradient(145deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 64px 56px;
+      box-shadow: var(--shadow-deep);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .cover-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--amber) 100%);
+    }
+    .cover-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 24px;
+      font-weight: 600;
+    }
+    .cover-logo {
+      display: block;
+      height: 68px;
+      width: auto;
+      margin-bottom: 28px;
+    }
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+    }
+    .cover-tagline {
+      font-size: 1.12rem;
+      color: rgba(255,255,255,.86);
+      max-width: 640px;
+      margin: 0 0 36px;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 44px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.16);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.82);
+    }
+    .cover-meta strong { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; }
+    .cover-meta a { color: #fff; text-decoration: underline; }
+
+    /* 2. DOWNLOAD BAR */
+    .download-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+      box-shadow: var(--shadow-soft);
+    }
+    .download-bar-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--brand);
+    }
+    .download-bar-info span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      padding: 13px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--brand); color: #fff; }
+    .btn-secondary:hover { background: var(--brand-soft); }
+    .btn-outline { background: transparent; color: var(--brand); border-color: var(--brand); }
+    .btn-outline:hover { background: var(--brand); color: #fff; }
+    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-outline-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    /* SECTIONS */
+    .brand-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 44px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .sec-intro {
+      color: var(--slate-mid);
+      margin: 0 0 28px;
+      max-width: 780px;
+    }
+
+    /* 01 LOGO GRID */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .logo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-stage {
+      min-height: 170px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-stage.on-paper { background: var(--paper); }
+    .logo-stage.on-navy { background: var(--brand); }
+    .logo-stage.on-ink { background: var(--ink); }
+    .logo-stage img {
+      max-height: 86px;
+      max-width: 82%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .logo-meta {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-meta strong { display: block; font-size: 0.96rem; color: var(--ink); }
+    .logo-meta small { display: block; font-size: 0.8rem; color: var(--muted); }
+    .dl-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--paper);
+      white-space: nowrap;
+    }
+    .dl-link:hover { border-color: var(--brand); background: #fff; }
+    .logo-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--paper);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .logo-rules strong { display: block; color: var(--brand); margin-bottom: 4px; }
+
+    /* 02 COLOR SWATCHES */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .swatch-chip {
+      height: 88px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .swatch-info {
+      padding: 16px 18px;
+    }
+    .swatch-info strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 2px; }
+    .swatch-info code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--paper);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .swatch-info p { margin: 8px 0 0; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+
+    /* 03 TYPOGRAPHY */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .type-panel {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+    }
+    .type-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .type-sample-display {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+    .type-sample-body {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+    .type-scale-wrap { width: 100%; overflow-x: auto; }
+    .type-scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .type-scale-table th, .type-scale-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .type-scale-table th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* 04 BUTTONS */
+    .btn-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .btn-stage {
+      padding: 30px;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-stage.light { background: var(--paper); border: 1px solid var(--border); }
+    .btn-stage.dark { background: var(--brand); }
+    .code-box {
+      background: var(--ink);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      padding: 24px 28px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    /* 05 VOICE & TONE */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .voice-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+    }
+    .voice-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin: 0 0 8px;
+    }
+    .voice-card p { margin: 0; font-size: 0.9rem; color: var(--slate-mid); }
+    .terminology-box {
+      background: var(--brand);
+      color: #fff;
+      border-radius: 10px;
+      padding: 26px 32px;
+      font-size: 0.92rem;
+    }
+    .terminology-box strong { color: var(--amber); display: block; margin-bottom: 8px; font-family: var(--font-display); font-size: 1.05rem; }
+
+    /* 06 USAGE RULES */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .rule-panel {
+      border-radius: 10px;
+      padding: 28px 32px;
+    }
+    .rule-panel.do {
+      background: #eef6f0;
+      border: 1px solid #b9dec3;
+    }
+    .rule-panel.dont {
+      background: #fdf0f1;
+      border: 1px solid #f0bfc2;
+    }
+    .rule-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+    }
+    .rule-panel.do h3 { color: #14532d; }
+    .rule-panel.dont h3 { color: #991b1b; }
+    .rule-panel ul { margin: 0; padding-left: 20px; }
+    .rule-panel li { margin-bottom: 10px; font-size: 0.92rem; color: var(--ink); }
+
+    /* FOOTER */
+    .guide-footer {
+      padding: 28px 0 56px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* PRINT / PDF LAYOUT (Locked Brand Standards PDF Rules) */
+    @page {
+      size: letter;
+      margin: 0.8in 0.65in 0.78in;
+    }
+    @media print {
+      body { background: #f6f5f1 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .guide-nav, .download-bar, .dl-link, .guide-footer { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .cover-page {
+        min-height: 9.1in;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+      .cover-card {
+        width: 100%;
+        padding: 58px 50px;
+        box-shadow: none;
+      }
+      .brand-section {
+        page-break-before: always;
+        break-before: page;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+        padding: 32px 34px;
+        margin-bottom: 0;
+      }
+      .logo-stage { min-height: 135px; padding: 24px; }
+      .swatch-chip { height: 62px; }
+      .logo-stage { min-height: 118px; padding: 18px; }
+      .logo-stage img { max-height: 70px; }
+      .brand-section { padding: 26px 30px; }
+      .sec-intro { margin-bottom: 18px; font-size: 0.92rem; }
+      .type-grid { margin-bottom: 12px; gap: 16px; }
+      .type-panel { padding: 16px 18px; }
+      .type-sample-body { font-size: 0.94rem; line-height: 1.5; margin-bottom: 8px; }
+      .type-scale-table th, .type-scale-table td { padding: 7px 9px; font-size: 0.8rem; }
+      .type-sample-display { font-size: 1.85rem; }
+      .type-scale-table th, .type-scale-table td { padding: 9px 10px; font-size: 0.84rem; }
+    }
+
+    @media screen and (max-width: 780px) {
+      .cover-card { padding: 38px 26px; }
+      .brand-section { padding: 28px 22px; }
+      .logo-grid, .swatch-grid, .type-grid, .btn-showcase, .voice-grid, .rules-grid, .logo-rules {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* R2 Polish: 18px/20px body, 48px nav tap targets, 390px table overflow fix, PDF Page 1 vertical center & Page 5 code wrap */
+    body { font-size: 1.125rem; }
+    @media (min-width: 1024px) { body { font-size: 1.25rem; } }
+    .guide-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 6px 8px; font-size: 0.92rem; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; }
+    @media (max-width: 640px) {
+      .type-table, table { display: block; overflow-x: auto; white-space: normal; }
+      table th, table td { padding: 10px 10px !important; font-size: 0.875rem !important; word-break: break-word; }
+      pre, code { white-space: pre-wrap; word-break: break-word; }
+    }
+    @media print {
+      body { font-size: 10.5pt; }
+      .cover-page { padding-top: 0.18in !important; min-height: 8.8in !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+      pre, pre code, .code-block {
+        font-size: 8.2pt !important;
+        line-height: 1.42 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+  
+    /* R2 + Mobile Bandit H1 Polish: 320px zero-overflow, 18px/20px body, 48px nav, PDF Page 1 center & Page 5 wrap */
+    body { font-size: 1.125rem; overflow-x: clip; }
+    @media (min-width: 1024px) { body { font-size: 1.25rem; } }
+    .container, section, .grid, .grid-2, .grid-3, .type-card, .swatch-grid > *, .logo-grid > * { min-width: 0; max-width: 100%; }
+    .type-specimen, .specimen-alpha, .type-card p, .type-card div, pre, code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    .guide-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 6px 8px; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; }
+    @media (max-width: 640px) {
+      .container { padding-left: 16px !important; padding-right: 16px !important; }
+      table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+      table th, table td { padding: 10px 8px !important; font-size: 0.875rem !important; word-break: break-word; }
+      pre, code { white-space: pre-wrap; word-break: break-word; }
+    }
+    @media print {
+      body { font-size: 10.5pt; }
+      .cover-page { padding-top: 0.18in !important; min-height: 8.8in !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+      pre, pre code, .code-block {
+        font-size: 8.2pt !important;
+        line-height: 1.42 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+  
+    /* 320px exact fit for .type-panel */
+    .type-grid, .type-panels { grid-template-columns: minmax(0, 1fr) !important; }
+    @media (min-width: 768px) { .type-grid, .type-panels { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+    .type-panel { min-width: 0 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+    .type-panel * { max-width: 100% !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+  
+    /* R3 type-scale wrap: no mid-word breaks on 320px; wrapper scrolls sideways */
+    @media screen and (max-width: 640px) {
+      .type-scale-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .type-scale-wrap table, .type-scale-wrap table.type-scale-table { display: table !important; width: auto !important; min-width: 560px; }
+      .type-scale-wrap th, .type-scale-wrap td, .type-scale-wrap td code {
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        hyphens: manual;
+        white-space: nowrap;
+      }
+      .type-scale-wrap td:nth-child(3), .type-scale-wrap td:nth-child(4), .type-scale-wrap td:nth-child(4) span { white-space: normal; }
+    }
+  
+    /* R4 swipe hint (narrow viewports only) */
+    .table-swipe-hint { display: none; }
+    @media screen and (max-width: 640px) {
+      .table-swipe-hint { display: block; margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; color: var(--brand); letter-spacing: 0.02em; }
+    }
+    @media print { .table-swipe-hint { display: none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="guide-nav" aria-label="Brand Guide Navigation">
+    <div class="container guide-nav-inner">
+      <div><strong>Crisp-LaDew Fire Protection</strong> &middot; Brand Standards</div>
+      <div class="guide-nav-links">
+        <a href="index.html">View Prototype Home</a>
+        <a href="#logo">01 Logo</a>
+        <a href="#palette">02 Palette</a>
+        <a href="#typography">03 Type</a>
+        <a href="#buttons">04 Buttons</a>
+        <a href="#voice">05 Voice</a>
+        <a href="#rules">06 Rules</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. COVER -->
+    <section class="cover-page">
+      <div class="cover-card">
+        <p class="cover-kicker">Brand Guide &middot; Visual Identity &amp; Web Standards</p>
+        <img src="img/logo-on-dark.png" alt="Crisp-LaDew Fire &amp; Life Safety Systems" class="cover-logo" />
+        <h1 class="cover-title">Crisp-LaDew Fire Protection</h1>
+        <p class="cover-tagline">Commercial &amp; Industrial Fire Protection Authority in Fort Worth and North Texas Since 1933. Official color tokens, typography, logo usage, and editorial voice standards.</p>
+        <div class="cover-meta">
+          <div><strong>Prepared by</strong>The Tribe Maker</div>
+          <div><strong>Contact</strong><a href="mailto:mike@thetribemaker.com">mike@thetribemaker.com</a></div>
+          <div><strong>Client Record</strong>CR8212 &middot; Fort Worth, TX</div>
+          <div><strong>Version</strong>Phase 1 Brand Gate &middot; Dec 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DOWNLOAD BAR -->
+    <div class="download-bar">
+      <div class="download-bar-info">
+        <strong>Brand Standards Package</strong>
+        <span>Download the print-ready Letter PDF guide. Individual logo files download per asset in Section 01 below (no bundled archive).</span>
+      </div>
+      <a href="CrispLaDew-Brand-Standards.pdf" download class="btn btn-primary">Download Brand Standards PDF</a>
+    </div>
+
+    <!-- 3. SECTION 01: LOGO -->
+    <section class="brand-section" id="logo">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Logo System</h2>
+      </div>
+      <p class="sec-intro">Crisp-LaDew's red rounded wordmark badge is the primary identity mark, anchored by the heritage shield and wireless fire alarm emblem. Always pair each lockup with a high-contrast background surface.</p>
+
+      <div class="logo-grid">
+        <div class="logo-card">
+          <div class="logo-stage on-paper">
+            <img src="img/logo.png" alt="Crisp-LaDew Primary Badge on Paper" />
+          </div>
+          <div class="logo-meta">
+            <div><strong>Primary Badge Lockup</strong><small>Use on Paper (#f6f5f1) &amp; White surfaces</small></div>
+            <a href="img/logo.png" download class="dl-link">Download PNG</a>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage on-navy">
+            <img src="img/logo-on-dark.png" alt="Crisp-LaDew Horizontal Lockup on Deep Navy" />
+          </div>
+          <div class="logo-meta">
+            <div><strong>Horizontal Dark Lockup</strong><small>Use on Deep Navy (#0a0356) headers &amp; footers</small></div>
+            <a href="img/logo-on-dark.png" download class="dl-link">Download PNG</a>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage on-ink">
+            <img src="img/logo-shield.png" alt="Crisp-LaDew Heritage Shield on Ink" />
+          </div>
+          <div class="logo-meta">
+            <div><strong>Heritage CL Shield</strong><small>Use on Midnight Ink (#0d1321) &amp; print seals</small></div>
+            <a href="img/logo-shield.png" download class="dl-link">Download PNG</a>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage on-paper">
+            <img src="img/CL_Shield_Wireless_1214.png" alt="Crisp-LaDew Wireless Shield" />
+          </div>
+          <div class="logo-meta">
+            <div><strong>Wireless Fire Alarm Emblem</strong><small>Dedicated mark for Commercial Wireless solutions</small></div>
+            <a href="img/CL_Shield_Wireless_1214.png" download class="dl-link">Download PNG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-rules">
+        <div><strong>Clear Space</strong>Maintain clear space equal to the cap-height of the "C" in CRISP around all four edges of the mark.</div>
+        <div><strong>Minimum Size</strong>Digital primary badge: 110px wide minimum. Horizontal lockup: 180px wide minimum. Print: 1.0 inch minimum.</div>
+        <div><strong>Master Vector Note</strong>Confirm official vector master file with Crisp-LaDew leadership prior to print production.</div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 02: COLOR PALETTE -->
+    <section class="brand-section" id="palette">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Color Palette</h2>
+      </div>
+      <p class="sec-intro">Extracted strictly from Crisp-LaDew's official brand identity. Architectural surfaces (Ink, Paper, Deep Navy) establish room hierarchy; Fire Red and Safety Amber are used with restraint as high-intent action jewelry.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#0a0356; color:#fff;"><span>Deep Navy</span><span>#0A0356</span></div>
+          <div class="swatch-info">
+            <strong>Primary Brand Navy</strong>
+            <code>--brand</code>
+            <p>Primary headings, navigation header, authoritative architectural bands, and secondary CTAs.</p>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-chip" style="background: #c60000; color:#fff;"><span>Fire Red</span><span>#E2383F</span></div>
+          <div class="swatch-info">
+            <strong>Action Red (Jewelry)</strong>
+            <code>--accent</code>
+            <p>Primary conversion buttons, section eyebrows, and key focal highlights. Never flood full pages.</p>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#c60000; color:#fff;"><span>Dark Red</span><span>#C60000</span></div>
+          <div class="swatch-info">
+            <strong>Action Hover Red</strong>
+            <code>--accent-hover</code>
+            <p>Interactive hover and active states for primary fire-red buttons and focus rings.</p>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#f9a120; color:#0d1321;"><span>Safety Amber</span><span>#F9A120</span></div>
+          <div class="swatch-info">
+            <strong>Compliance Amber</strong>
+            <code>--amber</code>
+            <p>Micro-accents on dark navy surfaces, NFPA badge indicators, and key numeric callouts.</p>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#0d1321; color:#fff;"><span>Editorial Ink</span><span>#0D1321</span></div>
+          <div class="swatch-info">
+            <strong>Midnight Ink</strong>
+            <code>--ink</code>
+            <p>Primary body copy on light surfaces, dark photo scrims, and deep footer architecture.</p>
+          </div>
+        </div>
+
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#f6f5f1; color:#0d1321; border-bottom:1px solid #dcd9d0;"><span>Warm Paper</span><span>#F6F5F1</span></div>
+          <div class="swatch-info">
+            <strong>Architectural Paper</strong>
+            <code>--paper</code>
+            <p>Primary light band canvas, alternating with pure white (#ffffff) for clean visual air.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 03: TYPOGRAPHY -->
+    <section class="brand-section" id="typography">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Typography</h2>
+      </div>
+      <p class="sec-intro">Industrial precision meets plain-spoken legibility. Barlow provides confident architectural display structure, Inter carries long-form technical and NFPA compliance copy cleanly, and JetBrains Mono labels codes and specs.</p>
+
+      <div class="type-grid">
+        <div class="type-panel">
+          <div class="type-kicker">Display &amp; Headings &middot; Barlow (600 / 700 / 800)</div>
+          <p class="type-sample-display">Protecting North Texas Facilities Since 1933.</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--muted);">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz &middot; 0123456789</p>
+        </div>
+        <div class="type-panel">
+          <div class="type-kicker">Body &amp; Technical Copy &middot; Inter (400 / 500 / 600)</div>
+          <p class="type-sample-body">Crisp-LaDew designs, installs, inspects, and services commercial fire sprinkler systems, fire alarms, suppression systems, and underground fire lines across Dallas&ndash;Fort Worth.</p>
+          <p style="margin:0; font-family:var(--font-mono); font-size:0.82rem; color:var(--brand);">Mono Spec: NFPA 25 &middot; NFPA 72 &middot; UL 300 &middot; #0A0356</p>
+        </div>
+      </div>
+
+      <p class="table-swipe-hint" aria-hidden="true">Swipe table horizontally &rarr;</p>
+      <div class="type-scale-wrap"><table class="type-scale-table">
+        <thead>
+          <tr><th>Role</th><th>Token</th><th>Size / Line-Height</th><th>Specimen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hero H1</td><td><code>--text-hero</code></td><td>clamp(2.5rem, 5.2vw, 4.25rem) / 1.05</td><td><span style="font-family:var(--font-display); font-weight:800; font-size:1.45rem; color:var(--brand);">Commercial Fire Protection</span></td></tr>
+          <tr><td>Section H2</td><td><code>--text-2xl</code></td><td>clamp(1.75rem, 2.8vw, 2.35rem) / 1.15</td><td><span style="font-family:var(--font-display); font-weight:700; font-size:1.2rem; color:var(--brand);">NFPA 25 Sprinkler Inspections</span></td></tr>
+          <tr><td>Body Copy</td><td><code>--text-base</code></td><td>1.125rem / 1.25rem (18px mobile / 20px desktop) / 1.65</td><td><span>Single-source compliance for warehouses and high-rises.</span></td></tr>
+          <tr><td>Eyebrow / Code</td><td><code>--text-xs</code></td><td>0.78rem / 1.2 &middot; uppercase</td><td><span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent); letter-spacing:0.1em;">PILLAR 01 &middot; SPRINKLER SYSTEMS</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 6. SECTION 04: BUTTONS -->
+    <section class="brand-section" id="buttons">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Buttons &amp; Calls to Action</h2>
+      </div>
+      <p class="sec-intro">Every page carries one clear primary conversion action in Fire Red paired with a restrained secondary action. Minimum touch height is 48px on mobile for field technicians and facility managers on phones.</p>
+
+      <div class="btn-showcase">
+        <div class="btn-stage light">
+          <span class="btn btn-primary">Request Inspection / Bid</span>
+          <span class="btn btn-secondary">Explore Services</span>
+          <span class="btn btn-outline">Call (817) 572-3663</span>
+        </div>
+        <div class="btn-stage dark">
+          <span class="btn btn-primary">Schedule NFPA ITM</span>
+          <span class="btn btn-outline-light">Fire Pro Go Portal</span>
+        </div>
+      </div>
+
+      <pre class="code-box">.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+  min-height: 48px; padding: 13px 26px; border-radius: 6px;
+  border: 2px solid transparent; transition: background 180ms ease;
+}
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--brand); color: #ffffff; }
+.btn-outline { background: transparent; color: var(--brand); border-color: var(--brand); }</pre>
+    </section>
+
+    <!-- 7. SECTION 05: VOICE & TONE -->
+    <section class="brand-section" id="voice">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Voice &amp; Tone</h2>
+      </div>
+      <p class="sec-intro">Crisp-LaDew speaks like a seasoned Fort Worth fire protection contractor with nine decades of real jobsite authority&mdash;never like a generic marketing agency or a private-equity roll-up.</p>
+
+      <div class="voice-grid">
+        <div class="voice-card">
+          <h3>Operational &amp; Plain-Spoken</h3>
+          <p>Lead with what the facility manager or general contractor needs: code compliance, schedule reliability, single-source scope, and direct phone numbers.</p>
+        </div>
+        <div class="voice-card">
+          <h3>Code-Fluent Authority</h3>
+          <p>Reference NFPA 25, NFPA 72, UL 300, backflow testing, fire pump churn/flow tests, and MIC corrosion mitigation accurately and naturally.</p>
+        </div>
+        <div class="voice-card">
+          <h3>Verified Truth Only</h3>
+          <p>Root every proof point in documented history since 1933 and verifiable projects. Never invent license numbers, dispatch guarantees, or unverified counts.</p>
+        </div>
+      </div>
+
+      <div class="terminology-box">
+        <strong>Preferred Commercial Terminology</strong>
+        Fire sprinkler design, fabrication &amp; installation &middot; NFPA 25 / NFPA 72 / UL compliance &middot; Inspection, Testing &amp; Maintenance (ITM) &middot; Deficiency repair &middot; Fire pump testing &middot; Underground fire lines &middot; MIC testing &amp; corrosion mitigation &middot; Backflow prevention &middot; Vent-A-Hood / commercial kitchen suppression &middot; Fire Pro Go customer portal.
+      </div>
+    </section>
+
+    <!-- 8. SECTION 06: USAGE RULES -->
+    <section class="brand-section" id="rules">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2>Usage Rules</h2>
+      </div>
+      <p class="sec-intro">Protect brand clarity across web, proposals, fleet graphics, and customer documentation.</p>
+
+      <div class="rules-grid">
+        <div class="rule-panel do">
+          <h3>Do</h3>
+          <ul>
+            <li>Use Deep Navy (#0a0356), Paper (#f6f5f1), and Ink (#0d1321) as the primary architectural room surfaces.</li>
+            <li>Reserve Fire Red (#e2383f) for primary CTAs, key accents, and the official logo badge.</li>
+            <li>Use dark scrims (rgba(13,19,33,.65) to .78) over full-bleed industrial photography so headlines stay high contrast.</li>
+            <li>Display verified Fort Worth (817) 572-3663 and Dallas (214) 349-1927 numbers clearly.</li>
+            <li>Cite founding year consistently as <strong>1933</strong> across all pages and collateral.</li>
+          </ul>
+        </div>
+        <div class="rule-panel dont">
+          <h3>Don't</h3>
+          <ul>
+            <li>Never place light lockups on light paper or stretch, recolor, or crop the Crisp-LaDew badge.</li>
+            <li>Never flood entire sections with flat Fire Red or Safety Amber slabs.</li>
+            <li>Never use agency buzzwords ("synergy", "holistic", "cutting-edge") or auto-injected SEO filler blocks.</li>
+            <li>Never print unconfirmed Texas SFMO/ACR/ECR/FEL license numbers, "24/7 dispatch", or "since 1909" / "Since 1931".</li>
+            <li>Never use clip art, cartoons, or generic pill-button walls in page headers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guide-footer">
+    <div class="container">
+      Prepared by <strong>The Tribe Maker</strong> &middot; <a href="mailto:mike@thetribemaker.com">mike@thetribemaker.com</a> &middot; Crisp-LaDew Fire Protection Brand Guide
+    </div>
+  </footer>
+</body>
+</html>

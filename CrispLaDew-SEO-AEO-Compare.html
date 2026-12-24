@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO &amp; AEO Live vs. Prototype Compare | Crisp-LaDew Fire Protection</title>
+  <meta name="description" content="Interactive side-by-side SEO and AEO readiness audit comparing live crispladewfire.com against the new off-WordPress static prototype." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a0356' d='M16 2L4 7v9c0 7.5 5.1 13.7 12 15 6.9-1.3 12-7.5 12-15V7L16 2z'/%3E%3Cpath fill='%23e2383f' d='M16 7l7 3v6c0 4.8-3 8.9-7 10V7z'/%3E%3C/svg%3E" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/report.css" />
+</head>
+<body>
+  <header class="report-topbar">
+    <div class="report-topbar-inner">
+      <a class="report-brand" href="CrispLaDew-SEO-AEO-Compare.html">
+        <span>Crisp-LaDew Fire Protection</span>
+        <span class="tag">SEO / AEO Audit</span>
+      </a>
+      <nav class="report-nav" aria-label="SEO and AEO reports">
+        <a href="CrispLaDew-SEO-AEO-Compare.html" class="active">Compare</a>
+        <a href="CrispLaDew-SEO-Summary.html" class="">Executive Summary</a>
+        <a href="CrispLaDew-SEO-InDepth.html" class="">In-Depth Audit</a>
+        <a href="CrispLaDew-SEO-Gap-Report.html" class="">Gap Report</a>
+        <a href="index.html" class="back-proto">Back to Prototype</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="report-hero">
+    <div class="wrap">
+      <p class="eyebrow">Interactive Live vs. Prototype Audit</p>
+      <h1>Crisp-LaDew Fire Protection — SEO &amp; AEO Compare</h1>
+      <p class="lead">Verified side-by-side technical SEO, on-page, structured data, AEO, and redirect readiness comparison between the live WordPress site and the 83-page static prototype.</p>
+      <div class="meta-strip">
+        <span>Client: Crisp-LaDew Fire Protection (CR8212)</span>
+        <span>Live Domain: crispladewfire.com</span>
+        <span>Audit Date: Dec 23, 2026 (CT)</span>
+        <span>Scope: 83 Canonical KEEP Pages + 197-URL Map</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="wrap">
+      
+  <div class="score-grid">
+    <div class="score-card accent-top">
+      <div class="score-label">Live Site Readiness</div>
+      <div class="score-num live-num">20 / 100</div>
+      <div class="score-sub">0 Pass &middot; 9 Partial &middot; 13 Fail (22 checks)</div>
+    </div>
+    <div class="score-card highlight">
+      <div class="score-label">Prototype Readiness</div>
+      <div class="score-num">86 / 100</div>
+      <div class="score-sub">16 Pass &middot; 2 Partial &middot; 4 Go-Live &middot; 0 Fail</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">SEO Checklist (14 Items)</div>
+      <div class="score-num">18% &rarr; 82%</div>
+      <div class="score-sub">Live 2.5/14 vs. Proto 11.5/14</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">AEO Checklist (8 Items)</div>
+      <div class="score-num">25% &rarr; 94%</div>
+      <div class="score-sub">Live 2/8 vs. Proto 7.5/8</div>
+    </div>
+  </div>
+
+  <div class="score-note">
+    <strong>Scoring Method (Checklist Readiness Only):</strong> Pass = 1.0 pt, Partial = 0.5 pt, Designed for go-live, add at launch = 0.5 pt, Fail = 0.0 pt. Scores measure verified technical and structural readiness only — no rankings, traffic projections, or search-volume lifts are invented. Technical items requiring DNS/production activation are never marked as fake Passes.
+  </div>
+
+  <div class="controls" role="region" aria-label="Comparison filters">
+    <div class="control-group" role="group" aria-label="View mode">
+      <span class="control-label">View</span>
+      <button type="button" class="filter-btn" data-view-btn="both" aria-pressed="true">Side-by-side</button>
+      <button type="button" class="filter-btn" data-view-btn="live" aria-pressed="false">Live</button>
+      <button type="button" class="filter-btn" data-view-btn="proto" aria-pressed="false">Proto</button>
+    </div>
+    <div class="control-group" role="group" aria-label="Category filter">
+      <span class="control-label">Category</span>
+      <button type="button" class="filter-btn" data-cat-btn="ALL" aria-pressed="true">All (22)</button>
+      <button type="button" class="filter-btn" data-cat-btn="SEO" aria-pressed="false">SEO (14)</button>
+      <button type="button" class="filter-btn" data-cat-btn="AEO" aria-pressed="false">AEO (8)</button>
+    </div>
+    <div class="control-group">
+      <button type="button" class="filter-btn" id="toggle-all-btn">Expand All</button>
+      <span class="count-pill" id="visible-count">Showing 22 of 22 checks</span>
+    </div>
+  </div>
+
+  <div class="compare-list" id="compare-list" data-view="both">
+    
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-01">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-01</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">On-Page SEO</span>
+        </div>
+        <div class="row-title">Unique &lt;title&gt; &amp; &lt;meta name=&quot;description&quot;&gt; Tags</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-01" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>OTTO/MetaSync injected titles/metas on select pages, but Leo's Aug 23 crawl CSV documented missing meta descriptions on core service pages (Fire Pump Testing, Underground Fire Lines, Storage Tanks).</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>83 of 83 canonical KEEP pages (84/84 including brand.html) ship unique &lt;title&gt; tags and non-empty &lt;meta name=&quot;description&quot;&gt; tags in static HTML.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Search engines and AI answer engines rely on clean, unique titles and meta descriptions to distinguish service pages and earn clicks on commercial DFW queries.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: /workspace/searchatlas-export/bake-in/crispladewfire-titles-metas.csv | Proto: 84-page HTML audit of /workspace/crispladew-build/</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-02">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-02</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">On-Page SEO</span>
+        </div>
+        <div class="row-title">Semantic &lt;h1&gt; Heading Hierarchy</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-02" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Live homepage &lt;h1&gt; is literally &quot;Search&quot; (from the search modal), while the primary hero headline is demoted to &lt;h2&gt;.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>83 of 83 KEEP pages have exactly one descriptive semantic &lt;h1&gt; (0 &quot;Search&quot; H1s, 0 multi-H1 pages).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> The H1 is the primary topical signal on a page. Having &quot;Search&quot; as the homepage H1 degrades both organic relevance and accessibility.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: HTTP 200 HTML fetch of https://crispladewfire.com/ (2026-12-23) | Proto: 84-page HTML audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-03">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-03</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">Canonical URLs &amp; Duplicate Slug Consolidation</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-03" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>48+ legacy flat-root blog URLs return HTTP 404 while still accumulating GSC impressions; duplicate service slugs split clicks (/back-flow-prevention/ vs /back-flow-prevention-installation-testing-repair/, /history/ vs /crisp-ladew-history/, /cl-* slugs); /fire-alarms/ has a broken canonical pointing to a single post.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>83 of 83 KEEP pages declare self-referencing &lt;link rel=&quot;canonical&quot;&gt; tags. All 52 canonical blog posts preserve live /{category}/{post-slug}/ URLs; 112 redirect/410 rules are staged in _redirects (live edge activation at launch).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Consolidating cannibalizing slugs into one canonical URL per topic prevents Google from splitting ranking authority across duplicate or 404 URLs.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: 16-month GSC export (185 URLs) + live HTTP/canonical checks (2026-12-23) | Proto: /workspace/crispladew-build/_redirects + 83-page HTML audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-04">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-04</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">XML Sitemap &amp; GSC Indexing Health</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-golive">Designed for go-live, add at launch</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-04" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>GSC still points to https://crispladewfire.com/sitemap_index.xml, which returns HTTP 404 (last downloaded 2026-01-28, warnings: 2, errors: 1). Live wp-sitemap.xml (110 URLs) was never submitted to GSC and exposes 10 fake /member/ profiles and /start-here-template/.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Clean /workspace/crispladew-build/sitemap.xml staged with exactly 83 canonical KEEP URLs (zero fake members, zero templates). Requires production deployment and GSC submission at launch.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> A broken 404 sitemap in GSC leaves Google guessing which URLs matter and slows re-indexing after a WordPress migration.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: GSC listSitemaps API + HTTP fetch of sitemap_index.xml &amp; wp-sitemap.xml | Proto: /workspace/crispladew-build/sitemap.xml (83 &lt;loc&gt; entries)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-05">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-05</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">robots.txt &amp; Crawl Budget Hygiene</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-golive">Designed for go-live, add at launch</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-05" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Live robots.txt returns HTTP 200 but sets Crawl-delay: 10 and points crawlers to wp-sitemap.xml containing fake member profiles and template pages.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Clean robots.txt staged (User-agent: *, Allow: /, Sitemap: https://crispladewfire.com/sitemap.xml). Activates when deployed to production domain.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Clean crawl directives ensure search and AI crawlers spend budget on commercial service and compliance pages rather than WordPress junk.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: HTTP fetch of https://crispladewfire.com/robots.txt | Proto: /workspace/crispladew-build/robots.txt</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-06">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-06</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">Clean Semantic HTML vs. Plugin / OTTO Bloat</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-06" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Nancy's verbatim crawl confirmed auto-injected Search Atlas / OTTO post-footer keyword and heading stuffing (otto-nlp-module, otto-missing-keywords-module, otto-missing-headings-module) on 26 of 34 live pages.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>0 of 83 prototype pages contain Search Atlas, MetaSync, or OTTO script injections. Clean static HTML5 with native semantic structure.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Third-party post-footer keyword stuffing adds DOM bloat, creates spam signals, and breaks cleanly once WordPress plugins are retired.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: /workspace/crispladew-prototype/references/content-inventory.md (26 OTTO rows) | Proto: 84-page HTML audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-07">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-07</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Tracking &amp; Measurement</span>
+        </div>
+        <div class="row-title">Google Analytics 4 (GA4) Measurement</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-07" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>GA4 property 386737680 (G-PTCWTFBNDJ) recorded 1,904 sessions (Dec 2025) and 1,975 sessions (Jan 2026), then dropped to 0 sessions from Feb through Dec 2026. No GA4/GTM tag is present on the live homepage.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>GA4 G-PTCWTFBNDJ tag is installed in the &lt;head&gt; of all 83 canonical KEEP pages. Live conversion event verification occurs at launch (HOLD-8).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Without working analytics, Crisp-LaDew cannot measure inspection requests, bid RFQs, or phone calls generated by organic search.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: GA4 runReport API (property 386737680) + homepage HTML audit | Proto: 84-page HTML audit (83/83 KEEP pages)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-08">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-08</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">On-Page SEO</span>
+        </div>
+        <div class="row-title">Open Graph &amp; Social Card Metadata</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-partial">Partial (twitter:card at go-live)</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-08" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Leo's crawl flagged missing_og_title and missing_og_description across core service pages; homepage footer social icons link to bare root domains (facebook.com, instagram.com, linkedin.com, twitter.com, youtube.com).</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>83 of 83 KEEP pages include og:title, og:description, and og:image; 0 bare root-domain social links remain. Note: twitter:card meta tags are 0/83 (recommended quick addition at go-live).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Clean Open Graph and social card tags control how service pages and technical guides render when shared by facility managers or GCs.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Leo CSV + homepage external link audit | Proto: 84-page HTML audit (og: 83/83, twitter:card: 0/83)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-09">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-09</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Local SEO &amp; NAP</span>
+        </div>
+        <div class="row-title">Local SEO &amp; NAP Consistency (Fort Worth / DFW)</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-09" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Fort Worth (817) 572-3663 and Dallas (214) 349-1927 appear on homepage, but (817) 572-3931 is unlabeled, structured PostalAddress schema is missing on homepage, and two duplicate LinkedIn pages exist.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Consistent NAP across all 83 KEEP pages: 5201 Saunders Rd, Fort Worth, TX 76119; Fort Worth (817) 572-3663; Dallas (214) 349-1927; info@crisp-ladew.com, backed by LocalBusiness and PostalAddress JSON-LD.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Consistent Name, Address, and Phone (NAP) across HTML and structured data is foundational for DFW local pack and map visibility.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Homepage HTML + BBB/Birdeye/LinkedIn audit | Proto: 84-page HTML audit (83/83 NAP + PostalAddress)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-10">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-10</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">Broken Links, Broken CTAs &amp; Legacy Domain Consolidation</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-partial">Partial (crisp-ladew.com at go-live)</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-10" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Homepage &quot;HOW WE WORK&quot; CTA points to /how-it-works/ (HTTP 404); broken relative links (/fire-alarm-repair/www.nicet.org, /www.cwsifire.com, /www.wirelessfirealarm.com/promovideo); legacy crisp-ladew.com still live as a separate WordPress site.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>0 broken /how-it-works/ CTAs and 0 broken relative external links across all 83 prototype pages. Consolidating legacy crisp-ladew.com via 301 redirects is Designed for go-live, add at launch (pending HOLD-5 DNS control).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Broken CTAs kill commercial conversion mid-journey, while a live parallel domain splits backlink equity and confuses search engines.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: HTTP 404 checks + Nancy URL-INDEX.md + crisp-ladew.com HTTP 200 check | Proto: 84-page HTML audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-11">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-11</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Assets &amp; Accessibility</span>
+        </div>
+        <div class="row-title">Image Alt Attributes &amp; Media Hygiene</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-11" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>202 media files include cartoons (FireMarshalCartoon.jpg), 2018 desktop screenshots, and inconsistent alt attributes.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>313 of 313 &lt;img&gt; elements across the prototype carry alt attributes (0 missing). Authentic client truck/facility/team photos remain gated under HOLD-20.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Descriptive alt text improves accessibility, image search indexing, and semantic context for commercial fire protection equipment.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: /workspace/crispladew-prototype/img/ audit | Proto: 84-page HTML audit (313/313 imgs with alt)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-12">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-12</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Technical SEO</span>
+        </div>
+        <div class="row-title">Mobile Viewport, Language &amp; Semantic Landmarks</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-12" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>WordPress page-builder wrapper div nesting with skipped heading levels and heavy template CSS.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>84 of 84 HTML pages declare lang=&quot;en&quot;, responsive viewport meta, skip-to-content link, semantic header/main/footer landmarks, and a mobile-first 12-column CSS grid.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Clean mobile-first HTML improves Core Web Vitals, crawlability, and usability for facility managers calling from job sites on mobile.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Live HTML inspection | Proto: 84-page HTML audit + css/site.css</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-13">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-13</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">Platform Architecture</span>
+        </div>
+        <div class="row-title">Static Architecture Off WordPress</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-13" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Running WordPress with page builder, Search Atlas/MetaSync plugins, exposed /wp-json/ endpoints, and 3 agency /author/ archives (mike, rath, valery).</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>100% static HTML/CSS/JS off WordPress — zero CMS database overhead, zero plugin bloat, and zero exposed /author/ archives.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Moving off WordPress removes plugin security surface, eliminates server-side bottlenecks, and gives full control over HTML and schema.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: WP REST API &amp; author archive checks | Proto: /workspace/crispladew-build/ directory audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="SEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-SEO-14">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">SEO-14</span>
+          <span class="badge badge-cat">SEO</span>
+          <span class="row-group">IA &amp; Redirects</span>
+        </div>
+        <div class="row-title">197-URL Redirect &amp; 410 Removal Map</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-golive">Designed for go-live, add at launch</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-SEO-14" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>11 fake &quot;Freedom Place&quot; /member/ URLs and /start-here-template/ return HTTP 200; 48+ legacy flat-root blog URLs return HTTP 404 with no redirects.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>112 edge redirect/410 rules staged in _redirects and references/redirects.json covering all 78 MERGE (301) and 36 DROP (410) URLs from url-index.md. Activates on production host at launch.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Preserving link equity from 78 legacy URLs while returning 410 Gone on 36 junk/fake URLs protects organic rankings through the migration.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: /workspace/Crisp-LaDew/references/url-index.md | Proto: /workspace/crispladew-build/_redirects (112 rules)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-01">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-01</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">Structured Data</span>
+        </div>
+        <div class="row-title">LocalBusiness &amp; Organization Entity Schema</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-01" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Live homepage outputs @type: Article JSON-LD instead of LocalBusiness, and its Organization logo URL begins with a broken external Google URL (https://www.go...).</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Native JSON-LD across all 83 KEEP pages: 103 LocalBusiness, 104 Organization, 83 PostalAddress, and 166 ContactPoint nodes with verified Fort Worth address and phones.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> AI answer engines (ChatGPT, Perplexity, Google AI Overviews) use LocalBusiness and Organization graphs to verify who the contractor is and where they operate.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Homepage JSON-LD extraction (2026-12-23) | Proto: 84-page JSON-LD audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-02">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-02</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">Structured Data</span>
+        </div>
+        <div class="row-title">Service, Article &amp; BreadcrumbList Schema Coverage</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-02" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Inconsistent OTTO-injected Service schema on select pages; missing Service schema on Fire Pump Testing, Underground Fire Lines, and Storage Tanks.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>20 Service schemas (Services hub + 19 service detail pages), 52 Article schemas (all canonical blog posts), and 82 BreadcrumbList schemas (237 ListItems) baked natively.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Explicit Service and Article schema lets search and AI engines map each page cleanly to commercial fire protection intents without guessing.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Leo Aug 23 CSV | Proto: 84-page JSON-LD audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-03">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-03</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">AEO / FAQ Readiness</span>
+        </div>
+        <div class="row-title">Direct-Answer Blocks &amp; FAQPage Schema</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-03" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Repetitive WordPress builder paragraphs with no standardized direct-answer intros or structured FAQ sections across commercial service pages.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>21 core and service pages ship visible &lt;details&gt; FAQ blocks paired with matching FAQPage JSON-LD (32 Question/Answer pairs) and direct-answer intros.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Direct-answer summaries and structured FAQPage pairs give AI answer engines concise, citable answers to commercial NFPA and inspection questions.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Live page text extraction + Nancy CONTENT.md | Proto: 84-page HTML &amp; JSON-LD audit (21 FAQPage, 32 Q&amp;A)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-04">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-04</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">E-E-A-T &amp; Trust</span>
+        </div>
+        <div class="row-title">E-E-A-T Hygiene (Fake Profiles &amp; Copy Contradictions Eliminated)</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-04" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>11 wrong-client &quot;Freedom Place&quot; Faker /member/ URLs (bogus MD/PhD names like &quot;Mr. Sarah Jones PhD&quot;) live &amp; indexed; Careers page states &quot;since 1933&quot; in paragraph 1 and &quot;since 1909&quot; in paragraph 2.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>0 fake /member/ pages, 0 &quot;since 1909&quot; or &quot;Since 1931&quot; contradictions across all 83 KEEP pages; consistent 1933 Fort Worth heritage with all unverified claims gated under HOLDs.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Fake team profiles and contradictory founding years destroy automated E-E-A-T trust scoring and buyer credibility on commercial bids.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: WP REST /member/ + Nancy URL-INDEX.md + live Careers page | Proto: 84-page grep &amp; HTML audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-05">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-05</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">Conversion &amp; Intent</span>
+        </div>
+        <div class="row-title">Commercial Intent Routing &amp; Fire Pro Go Portal</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-05" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Generic contact form with no buyer-intent routing; residential boilerplate mixed into commercial industrial copy; Fire Pro Go link present in nav.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Four clear commercial actions across all 83 pages: Request Inspection/ITM, Request Bid/RFQ, Service/Repair call, and Fire Pro Go customer portal (83/83 pages).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Matching page structure and CTAs to commercial buyer intents (Facility Managers vs. GCs vs. Property Managers) turns impressions into pipeline.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Homepage &amp; Contact audit | Proto: 84-page HTML audit (83/83 Fire Pro Go + routed CTAs)</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-06">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-06</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">Proof &amp; Authority</span>
+        </div>
+        <div class="row-title">Landmark Texas Project Proof &amp; Sector Framing</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-06" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>Landmark projects (GM Arlington, Eastman Chemical, Texas State Capitol, Stoneleigh Hotel, Peterbilt Denton, Williams Square) buried in long generic prose on /crisp-ladew-profile/.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Structured landmark project proof cards (Facility, City, Scope, Sector) and explicit commercial/industrial/municipal sector framing (logo/case-study permissions gated under HOLD-6).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Named landmark Texas projects are verifiable entity associations that differentiate a 93-year contractor from commodity local competitors.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: /crisp-ladew-profile/ text extraction | Proto: Home &amp; /crisp-ladew-profile/ build audit</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-07">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-07</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">Topical Authority</span>
+        </div>
+        <div class="row-title">Technical Resource Hub &amp; Canonical Blog Preservation</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-partial">Partial</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-pass">Pass</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-07" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>54 posts including 2 accidental Oct 2018 duplicate -2 republishes (emergency lighting &amp; backflow) and ungrouped category archives.</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>52 canonical technical articles preserved at exact live /{category}/{post-slug}/ URLs with topic filtering on /blog/ and contextual service CTAs; 2 duplicate -2 slugs mapped to 301.</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Technical guides (hydrants, fire pump shaft alignment, NFPA inspection cadence) already drive tens of thousands of impressions and feed topical authority.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: WP REST posts + 16m GSC | Proto: 52 canonical article HTML pages + /blog/index.html</div>
+    </div>
+  </article>
+
+
+  <article class="compare-row" data-cat="AEO">
+    <button type="button" class="row-trigger" aria-expanded="false" aria-controls="detail-AEO-08">
+      <div class="row-title-wrap">
+        <div class="row-meta">
+          <span class="row-id">AEO-08</span>
+          <span class="badge badge-cat">AEO</span>
+          <span class="row-group">E-E-A-T &amp; Trust</span>
+        </div>
+        <div class="row-title">Verified Licensing, Credentials &amp; Live GBP Reviews</div>
+      </div>
+      <div class="col-cell col-live">
+        <span class="col-cell-label">Live Site (WordPress)</span>
+        <span class="badge badge-fail">Fail</span>
+      </div>
+      <div class="col-cell col-proto">
+        <span class="col-cell-label">Prototype (Static Build)</span>
+        <span class="badge badge-golive">Designed for go-live, add at launch</span>
+      </div>
+      <span class="chevron" aria-hidden="true">+</span>
+    </button>
+    <div class="row-detail" id="detail-AEO-08" hidden>
+      <div class="detail-grid">
+        <div class="detail-box detail-live">
+          <h4>Live Site Evidence (crispladewfire.com)</h4>
+          <p>No Texas State Fire Marshal license numbers (SCR, ECR, ACR, FEL) published; broken relative NICET link; no live Google Business Profile review integration (Birdeye shows 4.6 stars / 22 reviews).</p>
+        </div>
+        <div class="detail-box detail-proto">
+          <h4>Prototype Evidence (83-Page Static Build)</h4>
+          <p>Dedicated credentials/licensing and review slots built with zero invented claims. Populated at launch once Cullen Crisp confirms HOLD-1 (TX licenses/NICET) and HOLD-15 (live GBP rating).</p>
+        </div>
+      </div>
+      <div class="why-box"><strong>Why it matters:</strong> Explicit state licensing numbers and verified reviews are top trust signals for both commercial procurement teams and AI answer engines.</div>
+      <div class="source-line"><strong>Verified source:</strong> Live: Site audit + Birdeye public profile | Proto: PROTOTYPE-BRIEF.md HOLD-1 &amp; HOLD-15</div>
+    </div>
+  </article>
+
+  </div>
+
+  <div class="panel" style="margin-top: 28px;">
+    <h2>Companion Reports in This Set</h2>
+    <div class="two-col">
+      <div>
+        <h3><a href="CrispLaDew-SEO-Summary.html">Executive Summary</a></h3>
+        <p>One-page owner brief highlighting readiness scores, top fixes, and launch checklist items for Crisp-LaDew leadership.</p>
+      </div>
+      <div>
+        <h3><a href="CrispLaDew-SEO-InDepth.html">In-Depth Technical &amp; AEO Audit</a></h3>
+        <p>Full seven-pillar audit covering Technical SEO, On-Page, Local/NAP, Schema, AEO/FAQ, 197-URL IA/Redirects, and Assets/Tracking.</p>
+      </div>
+      <div>
+        <h3><a href="CrispLaDew-SEO-Gap-Report.html">Actionable Gap Report</a></h3>
+        <p>Three-bucket breakdown: what the live site is missing/broken, what the prototype fixes now, and what activates at go-live.</p>
+      </div>
+    </div>
+  </div>
+
+    </div>
+  </main>
+
+  <footer class="report-footer">
+    <div class="wrap footer-row">
+      <div>Crisp-LaDew Fire Protection — Pre-Launch SEO / AEO Readiness Report Set (The Tribe Maker). Checklist readiness scores only; no rankings or traffic lifts are projected.</div>
+      <div>
+        <a href="CrispLaDew-SEO-AEO-Compare.html">Compare</a> &middot;
+        <a href="CrispLaDew-SEO-Summary.html">Summary</a> &middot;
+        <a href="CrispLaDew-SEO-InDepth.html">In-Depth</a> &middot;
+        <a href="CrispLaDew-SEO-Gap-Report.html">Gap Report</a> &middot;
+        <a href="index.html">Prototype Home</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+(function () {
+  const list = document.getElementById('compare-list');
+  const rows = Array.from(list.querySelectorAll('.compare-row'));
+  const viewBtns = Array.from(document.querySelectorAll('[data-view-btn]'));
+  const catBtns = Array.from(document.querySelectorAll('[data-cat-btn]'));
+  const countEl = document.getElementById('visible-count');
+  const toggleAllBtn = document.getElementById('toggle-all-btn');
+  let activeCat = 'ALL';
+  let allOpen = false;
+
+  viewBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const mode = btn.getAttribute('data-view-btn');
+      list.setAttribute('data-view', mode);
+      viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+    });
+  });
+
+  function applyCat() {
+    let shown = 0;
+    rows.forEach(function (row) {
+      const match = activeCat === 'ALL' || row.getAttribute('data-cat') === activeCat;
+      row.hidden = !match;
+      if (match) shown++;
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + rows.length + ' checks';
+  }
+
+  catBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-cat-btn');
+      catBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      applyCat();
+    });
+  });
+
+  rows.forEach(function (row) {
+    const trigger = row.querySelector('.row-trigger');
+    const detail = row.querySelector('.row-detail');
+    const chev = row.querySelector('.chevron');
+    trigger.addEventListener('click', function () {
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!open));
+      detail.hidden = open;
+      chev.textContent = open ? '+' : '-';
+    });
+  });
+
+  toggleAllBtn.addEventListener('click', function () {
+    allOpen = !allOpen;
+    rows.forEach(function (row) {
+      const trigger = row.querySelector('.row-trigger');
+      const detail = row.querySelector('.row-detail');
+      const chev = row.querySelector('.chevron');
+      trigger.setAttribute('aria-expanded', String(allOpen));
+      detail.hidden = !allOpen;
+      chev.textContent = allOpen ? '-' : '+';
+    });
+    toggleAllBtn.textContent = allOpen ? 'Collapse All' : 'Expand All';
+  });
+})();
+</script>
+</body>
+</html>

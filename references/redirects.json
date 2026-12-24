@@ -1,0 +1,569 @@
+{
+  "keepCount": 83,
+  "merge301Count": 76,
+  "drop410Count": 36,
+  "merges": [
+    {
+      "from": "/back-flow-prevention/",
+      "to": "/back-flow-prevention-installation-testing-repair/",
+      "status": 301
+    },
+    {
+      "from": "/category/fire-alarms/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/fire-sprinklers/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/fire-hydrants/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/freeze-protection/",
+      "to": "/freeze-protection/freeze-protection/",
+      "status": 301
+    },
+    {
+      "from": "/category/general-information/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/home-security/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/job-portfolio/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/category/security-camera/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/how-do-fire-hydrants-actually-work/",
+      "to": "/fire-hydrants/how-do-fire-hydrants-actually-work/",
+      "status": 301
+    },
+    {
+      "from": "/how-to-replace-a-fire-hydrant/",
+      "to": "/fire-hydrants/how-to-replace-a-fire-hydrant/",
+      "status": 301
+    },
+    {
+      "from": "/fire-alarms/",
+      "to": "/fire-alarm-installation/",
+      "status": 301
+    },
+    {
+      "from": "/pass-a-fire-extinguisher-what-does-it-mean/",
+      "to": "/general-information/pass-a-fire-extinguisher-what-does-it-mean/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sprinkler-installations/",
+      "to": "/fire-sprinkler-systems/",
+      "status": 301
+    },
+    {
+      "from": "/5-aspects-of-a-fire-hydrant-repair/",
+      "to": "/general-information/5-aspects-of-a-fire-hydrant-repair/",
+      "status": 301
+    },
+    {
+      "from": "/fire-hydrant-repair-everything-you-need-to-know/",
+      "to": "/general-information/fire-hydrant-repair-everything-you-need-to-know/",
+      "status": 301
+    },
+    {
+      "from": "/fire-extinguisher-inspection-101-how-to-make-sure-its-functional/",
+      "to": "/general-information/fire-extinguisher-inspection-101-how-to-make-sure-its-functional/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sprinkler-systems/fire-sprinkler-inspection/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/history/",
+      "to": "/crisp-ladew-history/",
+      "status": 301
+    },
+    {
+      "from": "/does-your-commercial-kitchen-need-a-vent-a-hood/",
+      "to": "/general-information/does-your-commercial-kitchen-need-a-vent-a-hood/",
+      "status": 301
+    },
+    {
+      "from": "/stay-safe-how-often-should-you-replace-smoke-detectors/",
+      "to": "/fire-alarms/stay-safe-how-often-should-you-replace-smoke-detectors/",
+      "status": 301
+    },
+    {
+      "from": "/4-tips-on-how-to-put-out-a-fire/",
+      "to": "/general-information/4-tips-on-how-to-put-out-a-fire/",
+      "status": 301
+    },
+    {
+      "from": "/what-do-fire-inspectors-actually-do-during-a-fire-inspection/",
+      "to": "/fire-alarms/what-do-fire-inspectors-actually-do-during-a-fire-inspection/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sprinkler-systems/fire-hydrant-installationrepair/",
+      "to": "/fire-sprinkler-systems-fire-hydrant-installationrepair/",
+      "status": 301
+    },
+    {
+      "from": "/how-often-is-fire-hydrant-testing-necessary/",
+      "to": "/fire-hydrants/how-often-is-fire-hydrant-testing-necessary/",
+      "status": 301
+    },
+    {
+      "from": "/common-fire-extinguisher-types/",
+      "to": "/general-information/common-fire-extinguisher-types/",
+      "status": 301
+    },
+    {
+      "from": "/cl-fire-extinguishers-portables/",
+      "to": "/fire-extinguishers-portables/",
+      "status": 301
+    },
+    {
+      "from": "/5-fire-alarm-codes-you-should-know/",
+      "to": "/fire-alarms/5-fire-alarm-codes-you-should-know/",
+      "status": 301
+    },
+    {
+      "from": "/why-and-when-do-you-need-fire-sprinkler-inspections/",
+      "to": "/general-information/why-and-when-do-you-need-fire-sprinkler-inspections/",
+      "status": 301
+    },
+    {
+      "from": "/4-common-reasons-to-fail-a-fire-alarm-inspection/",
+      "to": "/fire-alarms/4-common-reasons-to-fail-a-fire-alarm-inspection/",
+      "status": 301
+    },
+    {
+      "from": "/crisp-ladew-company-profile/",
+      "to": "/company-profile/",
+      "status": 301
+    },
+    {
+      "from": "/installing-fire-safety-systems-in-historic-buildings-a-look-at-notre-dame/",
+      "to": "/fire-sprinklers/installing-fire-safety-systems-in-historic-buildings-a-look-at-notre-dame/",
+      "status": 301
+    },
+    {
+      "from": "/crisp-ladew-company-profile/products-services/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/fire-pump-shaft-alignment/",
+      "to": "/general-information/fire-pump-shaft-alignment/",
+      "status": 301
+    },
+    {
+      "from": "/wireless-fire-alarms-the-future-of-fire-protection/",
+      "to": "/fire-alarms/wireless-fire-alarms-the-future-of-fire-protection/",
+      "status": 301
+    },
+    {
+      "from": "/crisp-ladew-company-profile/crisp-ladew-job-portfolio/",
+      "to": "/job-portfolio/crisp-ladew-job-portfolio/",
+      "status": 301
+    },
+    {
+      "from": "/how-does-a-smoke-detector-work-and-how-many-lives-does-it-save/",
+      "to": "/general-information/how-does-a-smoke-detector-work-and-how-many-lives-does-it-save/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sprinkler-systems/storage-tank-installationrepairinspections/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/how-to-prevent-corrosion-in-your-fire-sprinkler-system/",
+      "to": "/fire-sprinklers/how-to-prevent-corrosion-in-your-fire-sprinkler-system/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sprinkler-systems/corrosion-mitigation/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/makes-cwsi-alarm-ideal-wireless-fire-alarm-system/",
+      "to": "/general-information/makes-cwsi-alarm-ideal-wireless-fire-alarm-system/",
+      "status": 301
+    },
+    {
+      "from": "/cl-fire-line-installationrepair/",
+      "to": "/expert-underground-fire-line-installation-and-repair-services/",
+      "status": 301
+    },
+    {
+      "from": "/the-importance-of-a-commercial-fire-sprinkler-system/",
+      "to": "/general-information/the-importance-of-a-commercial-fire-sprinkler-system/",
+      "status": 301
+    },
+    {
+      "from": "/myths-vs-facts-about-your-fire-sprinkler-system/",
+      "to": "/general-information/myths-vs-facts-about-your-fire-sprinkler-system/",
+      "status": 301
+    },
+    {
+      "from": "/a-quick-guide-on-how-to-properly-use-a-fire-extinguisher/",
+      "to": "/general-information/a-quick-guide-on-how-to-properly-use-a-fire-extinguisher/",
+      "status": 301
+    },
+    {
+      "from": "/fire-alarms-fire-alarm-monitoring-dallas-fort-worth/",
+      "to": "/fire-alarms/fire-alarms-fire-alarm-monitoring-dallas-fort-worth/",
+      "status": 301
+    },
+    {
+      "from": "/3-things-to-look-for-when-choosing-a-fire-sprinkler-contractor/",
+      "to": "/fire-sprinklers/3-things-to-look-for-when-choosing-a-fire-sprinkler-contractor/",
+      "status": 301
+    },
+    {
+      "from": "/building-six-flags-over-texas-historical-perspective-the-spee-lunker-cave-ride/",
+      "to": "/fire-alarms/building-six-flags-over-texas-historical-perspective-the-spee-lunker-cave-ride/",
+      "status": 301
+    },
+    {
+      "from": "/aftermath-of-the-tragic-fire-in-texas-that-killed-6-senior-citizens-at-high-rise-senior-living-facility/",
+      "to": "/general-information/aftermath-of-the-tragic-fire-in-texas-that-killed-6-senior-citizens-at-high-rise-senior-living-facility/",
+      "status": 301
+    },
+    {
+      "from": "/how-to-test-a-smoke-detector-quickly-and-correctly/",
+      "to": "/general-information/how-to-test-a-smoke-detector-quickly-and-correctly/",
+      "status": 301
+    },
+    {
+      "from": "/freeze-protection/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/crisp-ladew-vent-a-hood-system/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/how-to-select-the-best-fire-sprinkler-installation-company/",
+      "to": "/fire-sprinklers/how-to-select-the-best-fire-sprinkler-installation-company/",
+      "status": 301
+    },
+    {
+      "from": "/the-crisis-of-not-caring-the-brazilian-national-museum-fire/",
+      "to": "/general-information/the-crisis-of-not-caring-the-brazilian-national-museum-fire/",
+      "status": 301
+    },
+    {
+      "from": "/historic-flashback-the-fire-sprinkler-system-we-designed-and-installed-in-a-simulated-volcano-at-six-flags-over-texas/",
+      "to": "/general-information/historic-flashback-the-fire-sprinkler-system-we-designed-and-installed-in-a-simulated-volcano-at-six-flags-over-texas/",
+      "status": 301
+    },
+    {
+      "from": "/home-security-for-more-than-just-anti-theft/",
+      "to": "/home-security/home-security-for-more-than-just-anti-theft/",
+      "status": 301
+    },
+    {
+      "from": "/join-the-team-of-fire-life-safety-industry-leaders/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/importance-of-installing-fire-alarm-systems-at-your-home/",
+      "to": "/fire-alarms/importance-of-installing-fire-alarm-systems-at-your-home/",
+      "status": 301
+    },
+    {
+      "from": "/4-things-to-consider-when-selecting-emergency-lighting/",
+      "to": "/general-information/4-things-to-consider-when-selecting-emergency-lighting/",
+      "status": 301
+    },
+    {
+      "from": "/security-camera-systems-things-you-need-to-know/",
+      "to": "/security-camera/security-camera-systems-things-you-need-to-know/",
+      "status": 301
+    },
+    {
+      "from": "/employment-form/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/backflow-prevention-testing-101-5-fast-facts/",
+      "to": "/general-information/backflow-prevention-testing-101-5-fast-facts/",
+      "status": 301
+    },
+    {
+      "from": "/are-you-afraid-of-this-guy/",
+      "to": "/fire-alarms/are-you-afraid-of-this-guy/",
+      "status": 301
+    },
+    {
+      "from": "/back-flow-prevention/installation-testing-repair/",
+      "to": "/blog/",
+      "status": 301
+    },
+    {
+      "from": "/commercial-wireless-fire-alarm/",
+      "to": "/general-information/commercial-wireless-fire-alarm/",
+      "status": 301
+    },
+    {
+      "from": "/ignoring-fire-marshals-tag-puts-lives-at-risk-leads-to-1-million-lawsuit/",
+      "to": "/important-info/ignoring-fire-marshals-tag-puts-lives-at-risk-leads-to-1-million-lawsuit/",
+      "status": 301
+    },
+    {
+      "from": "/fire-alarm-services/",
+      "to": "/general-information/fire-alarm-services/",
+      "status": 301
+    },
+    {
+      "from": "/4-things-to-consider-when-selecting-emergency-lighting-2/",
+      "to": "/general-information/4-things-to-consider-when-selecting-emergency-lighting/",
+      "status": 301
+    },
+    {
+      "from": "/back-flow-prevention/back-flow-testing/",
+      "to": "/back-flow-prevention-installation-testing-repair/",
+      "status": 301
+    },
+    {
+      "from": "/crisp-ladew-job-portfolio/",
+      "to": "/job-portfolio/crisp-ladew-job-portfolio/",
+      "status": 301
+    },
+    {
+      "from": "/backflow-prevention-testing-101-5-fast-facts-2/",
+      "to": "/general-information/backflow-prevention-testing-101-5-fast-facts/",
+      "status": 301
+    },
+    {
+      "from": "/fire-nid-sprinkler-systems/",
+      "to": "/fire-sprinkler-systems/",
+      "status": 301
+    },
+    {
+      "from": "/fire-sales-and-service/",
+      "to": "/crisp-ladew-products-services/",
+      "status": 301
+    },
+    {
+      "from": "/need-inspect-fire-detection-system/",
+      "to": "/fire-alarm-inspection/",
+      "status": 301
+    },
+    {
+      "from": "/general-information/backflow-prevention-testing-101-5-fast-facts-2/",
+      "to": "/general-information/backflow-prevention-testing-101-5-fast-facts/",
+      "status": 301
+    },
+    {
+      "from": "/general-information/4-things-to-consider-when-selecting-emergency-lighting-2/",
+      "to": "/general-information/4-things-to-consider-when-selecting-emergency-lighting/",
+      "status": 301
+    }
+  ],
+  "drops": [
+    {
+      "from": "/sign-in/",
+      "status": 410,
+      "reason": "Unused WP sign-in utility page (client portal is external Fire Pro Go at crisp-solutions.com); verify with client before 410"
+    },
+    {
+      "from": "/start-here-template/",
+      "status": 410,
+      "reason": "Leaked WordPress builder template page ('\u2013Start Here (Template)'); remove/410"
+    },
+    {
+      "from": "/category/important-info/",
+      "status": 410,
+      "reason": "Thin/junk WP category archive (0\u20131 posts); consolidate into /blog/ filters"
+    },
+    {
+      "from": "/category/posts-with-image/",
+      "status": 410,
+      "reason": "Thin/junk WP category archive (0\u20131 posts); consolidate into /blog/ filters"
+    },
+    {
+      "from": "/category/uncategorized/",
+      "status": 410,
+      "reason": "Thin/junk WP category archive (0\u20131 posts); consolidate into /blog/ filters"
+    },
+    {
+      "from": "/member/mrs-michael-williams-phd/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/ms-sophia-brown-sr/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/mrs-olivia-smith/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/prof-sarah-hernandez-phd/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/ms-sophia-johnson-md/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/rev-jane-hernandez-jr/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/mr-sarah-jones-phd/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/mrs-sarah-brown-md/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/prof-robert-williams-md/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/member/mr-david-jones-jr/",
+      "status": 410,
+      "reason": "Faker/theme-demo dummy member profile (e.g., fake PhD/MD names); 410/remove from sitemap"
+    },
+    {
+      "from": "/author/mike/",
+      "status": 410,
+      "reason": "WordPress taxonomy/author/pagination/feed archive with no standalone SEO value"
+    },
+    {
+      "from": "/author/valery/",
+      "status": 410,
+      "reason": "WordPress taxonomy/author/pagination/feed archive with no standalone SEO value"
+    },
+    {
+      "from": "/category/general-information/page/3/",
+      "status": 410,
+      "reason": "WordPress taxonomy/author/pagination/feed archive with no standalone SEO value"
+    },
+    {
+      "from": "/blog/page/6/",
+      "status": 410,
+      "reason": "WordPress taxonomy/author/pagination/feed archive with no standalone SEO value"
+    },
+    {
+      "from": "/blog/page/3/",
+      "status": 410,
+      "reason": "WordPress taxonomy/author/pagination/feed archive with no standalone SEO value"
+    },
+    {
+      "from": "/wp-content/uploads/2019/04/fire-hydrant.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2018/10/how-to-prevent-corrosion-862x575.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2015/07/SixFlagsDarkRideDrawing.pdf",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2019/04/fire-hydrants-862x573.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2019/04/fire-hydrants.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2013/08/Corrosion1_small.jpg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2013/08/CrispInspection22.jpg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2019/04/fire-inspectors-862x1292.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2019/05/fire-extinguisher-inspection-862x575.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/wp-content/uploads/2019/05/fire-extinguisher-inspection.jpeg",
+      "status": 410,
+      "reason": "Direct WordPress media upload URL indexed in GSC; not a standalone page"
+    },
+    {
+      "from": "/fire-alarm-repair/www.nicet.org",
+      "status": 410,
+      "reason": "Broken relative external link indexed by Google; fix href and 301 to /fire-alarm-repair/"
+    },
+    {
+      "from": "/member/",
+      "status": 410,
+      "reason": "**11th wrong-client \"Freedom Place\" Faker CPT URL** (the CPT archive alongside the 10 individual `/member/*` profiles) \u2014 **410 / remove**"
+    },
+    {
+      "from": "/how-it-works/",
+      "status": 410,
+      "reason": "Broken homepage \"HOW WE WORK\" CTA link \u2014 fix CTA to point to `/#how-we-work` or `/crisp-ladew-products-services/#process`"
+    },
+    {
+      "from": "/author/rath/",
+      "status": 410,
+      "reason": "Agency/dev WordPress author archive (Rath Kaikala) \u2014 **410 / noindex** (same as `/author/mike/` and `/author/valery/`)"
+    },
+    {
+      "from": "/www.cwsifire.com",
+      "status": 410,
+      "reason": "Broken relative external link inside live page/post \u2014 fix `https://` href"
+    },
+    {
+      "from": "/www.wirelessfirealarm.com/promovideo",
+      "status": 410,
+      "reason": "Broken relative external link inside live page/post \u2014 fix `https://` href or remove dead video link"
+    }
+  ]
+}

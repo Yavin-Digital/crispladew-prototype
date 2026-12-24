@@ -1,0 +1,7 @@
+# Exclude internal markdown, generator scripts, references, and screenshots from GitHub Pages publishing
+exclude:
+  - "*.md"
+  - "**/*.md"
+  - "_gen"
+  - "references"
+  - "screenshots"

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crispladewfire.com/sitemap.xml
