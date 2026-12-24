@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="img/favicon-32.png" type="image/png" />
+  <title>Crisp-LaDew Fire Protection — Website Redesign &amp; SEO/AEO Strategy</title>
+  <meta name="description" content="Client presentation deck for Crisp-LaDew Fire Protection Co. Inc. website redesign, interactive service request tools, and SEO/AEO strategy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--brand-dark);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top progress bar */
+    .deck-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .deck-progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--accent-bright), var(--amber));
+      transition: width 320ms var(--ease);
+    }
+
+    /* Main stage */
+    .deck-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Slide base */
+    .slide {
+      position: absolute;
+      inset: 0 0 68px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(20px, 2.8vh, 38px) clamp(24px, 4.5vw, 72px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(28px);
+      transition: opacity 320ms var(--ease), transform 320ms var(--ease), visibility 0s linear 320ms;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0);
+      transition: opacity 340ms var(--ease), transform 340ms var(--ease), visibility 0s linear 0s;
+      z-index: 5;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Themes */
+    .slide--dark {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+    .slide--navy {
+      background: linear-gradient(140deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #ffffff;
+    }
+    .slide--paper {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .slide--surface {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    /* Full-bleed photo backdrop */
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .slide-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .slide-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(6, 2, 58, 0.94) 0%, rgba(10, 3, 86, 0.84) 55%, rgba(6, 2, 58, 0.72) 100%);
+    }
+
+    /* Typography */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 12px 0;
+    }
+    .kicker-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .slide--dark .kicker,
+    .slide--navy .kicker {
+      color: var(--amber);
+    }
+    .slide--dark .kicker-dot,
+    .slide--navy .kicker-dot {
+      background: var(--amber);
+    }
+    .slide--paper .kicker,
+    .slide--surface .kicker {
+      color: var(--accent);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px 0;
+      font-size: clamp(2.1rem, 3.6vw, 3.45rem);
+    }
+    .slide-title--hero {
+      font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+      line-height: 1.03;
+      max-width: 18ch;
+    }
+    .slide-lead {
+      font-size: clamp(1.06rem, 1.4vw, 1.32rem);
+      line-height: 1.5;
+      margin: 0 0 18px 0;
+      max-width: 68ch;
+    }
+    .slide--dark .slide-lead,
+    .slide--navy .slide-lead {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .slide--paper .slide-lead,
+    .slide--surface .slide-lead {
+      color: var(--slate-mid);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .deck-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .deck-btn:hover { transform: translateY(-2px); }
+    .deck-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+    .deck-btn--primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .deck-btn--primary:hover {
+      background: var(--accent-hover);
+    }
+    .deck-btn--amber {
+      background: var(--amber);
+      color: var(--brand-dark);
+    }
+    .deck-btn--amber:hover {
+      background: #ffb444;
+    }
+    .deck-btn--outline-dark {
+      background: transparent;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .deck-btn--outline-dark:hover {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .deck-btn--outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+    .deck-btn--outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    /* Icon badge */
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-badge--navy {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .icon-badge--red {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .icon-badge--amber {
+      background: var(--amber);
+      color: var(--brand-dark);
+    }
+    .icon-badge--soft {
+      background: rgba(10, 3, 86, 0.1);
+      color: var(--brand);
+    }
+    .icon-badge--glass {
+      background: rgba(249, 161, 32, 0.18);
+      color: var(--amber);
+      border: 1px solid rgba(249, 161, 32, 0.35);
+    }
+    .icon-badge svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =====================================================================
+       SLIDE 1: COVER
+       ===================================================================== */
+    .cover-logo {
+      height: 62px;
+      width: auto;
+      display: block;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+    }
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(249, 161, 32, 0.16);
+      border: 1px solid rgba(249, 161, 32, 0.48);
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+      max-width: 980px;
+    }
+    .cover-meta-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+    }
+    .cover-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .cover-meta-val {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    /* =====================================================================
+       SLIDE 2: WHY THIS REDESIGN
+       ===================================================================== */
+    .split-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 3vw, 44px);
+      align-items: stretch;
+    }
+    .point-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .point-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 26px rgba(10, 3, 86, 0.05);
+    }
+    .point-card h3 {
+      margin: 0 0 4px 0;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .point-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--slate-mid);
+      line-height: 1.45;
+    }
+    .photo-feature {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 360px;
+      box-shadow: var(--shadow-deep);
+      border: 1px solid rgba(10, 3, 86, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .photo-feature img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .photo-feature::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 2, 58, 0.08) 35%, rgba(6, 2, 58, 0.92) 100%);
+    }
+    .photo-feature-caption {
+      position: relative;
+      z-index: 2;
+      padding: 24px 26px;
+      color: #ffffff;
+    }
+    .photo-feature-stat {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .photo-feature-caption p {
+      margin: 0;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* =====================================================================
+       SLIDE 3: YOUR NEW WEBSITE PROTOTYPE
+       ===================================================================== */
+    .feature-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 10px 28px rgba(10, 3, 86, 0.05);
+    }
+    .feature-card h3 {
+      margin: 0 0 6px 0;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--slate-mid);
+      line-height: 1.48;
+    }
+    .launch-banner {
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .launch-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .launch-banner h3 {
+      margin: 0 0 3px 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--amber);
+    }
+    .launch-banner p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* =====================================================================
+       SLIDE 4: PREVIEW GALLERY
+       ===================================================================== */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .preview-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 10px 26px rgba(10, 3, 86, 0.06);
+      transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .preview-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px rgba(10, 3, 86, 0.14);
+    }
+    .preview-card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .preview-thumb {
+      position: relative;
+      width: 100%;
+      height: 136px;
+      overflow: hidden;
+      background: var(--brand-dark);
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 360ms var(--ease);
+    }
+    .preview-card:hover .preview-thumb img {
+      transform: scale(1.04);
+    }
+    .preview-body {
+      padding: 15px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-body h3 {
+      margin: 0 0 4px 0;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .preview-body p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--slate-mid);
+      line-height: 1.4;
+    }
+    .preview-link-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       SLIDE 5: HOMEPAGE STORY VIDEO
+       ===================================================================== */
+    .video-stage-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 58vh;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #040124;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .video-frame.is-placeholder video {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      transition: opacity 280ms var(--ease);
+    }
+    .video-frame.has-video .video-placeholder {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .video-placeholder-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .video-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(6, 2, 58, 0.88) 0%, rgba(10, 3, 86, 0.78) 60%, rgba(198, 0, 0, 0.32) 100%);
+      z-index: 1;
+    }
+    .video-placeholder-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .video-play-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: rgba(249, 161, 32, 0.2);
+      border: 2px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+    }
+    .video-play-ring svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      margin-left: 4px;
+    }
+    .video-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .video-placeholder-content p {
+      margin: 0;
+      font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .video-placeholder-logo {
+      height: 38px;
+      width: auto;
+      opacity: 0.92;
+    }
+
+    /* =====================================================================
+       SLIDES 6 & 7: SEO & AEO CHARTS + WINS
+       ===================================================================== */
+    .score-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+      gap: clamp(22px, 3vw, 40px);
+      align-items: stretch;
+    }
+    .chart-panel {
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .chart-panel--light {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+    .chart-panel--dark {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+    }
+    .score-big-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .score-big-num {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 4.5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+    .score-big-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .bar-pct {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .bar-track {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(10, 3, 86, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    .slide--navy .bar-track {
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      transition: width 700ms var(--ease);
+    }
+    .bar-fill--live {
+      background: #64748b;
+    }
+    .bar-fill--proto-seo {
+      background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 100%);
+    }
+    .bar-fill--proto-aeo {
+      background: linear-gradient(90deg, var(--accent-bright) 0%, var(--amber) 100%);
+      color: var(--brand-dark);
+    }
+    .chart-footnote {
+      font-size: 0.86rem;
+      line-height: 1.42;
+      margin: 0;
+      opacity: 0.85;
+    }
+    .wins-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .win-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+    }
+    .win-item--light {
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+    .win-item--dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .win-item h3 {
+      margin: 0 0 2px 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+    .win-item--light h3 { color: var(--brand); }
+    .win-item--dark h3 { color: #ffffff; }
+    .win-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+    .win-item--light p { color: var(--slate-mid); }
+    .win-item--dark p { color: rgba(255, 255, 255, 0.86); }
+
+    /* =====================================================================
+       SLIDE 8: TIMELINE
+       ===================================================================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      margin-top: 12px;
+    }
+    .timeline-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(10, 3, 86, 0.06);
+    }
+    .timeline-card:nth-child(4) {
+      border-top-color: var(--accent);
+    }
+    .timeline-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .timeline-num {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .timeline-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
+    }
+    .timeline-card p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--slate-mid);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       SLIDE 9: RECOMMENDED NEXT STEPS
+       ===================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      box-shadow: 0 10px 28px rgba(10, 3, 86, 0.06);
+    }
+    .step-num-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-card h3 {
+      margin: 0 0 6px 0;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--slate-mid);
+      line-height: 1.48;
+    }
+
+    /* =====================================================================
+       SLIDE 10: CLOSE
+       ===================================================================== */
+    .close-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .close-logo {
+      height: 64px;
+      width: auto;
+      margin: 0 auto 24px;
+      display: block;
+    }
+    .phone-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 28px auto 30px;
+    }
+    .phone-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-decoration: none;
+      color: #ffffff;
+      text-align: left;
+      backdrop-filter: blur(8px);
+      transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .phone-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--amber);
+    }
+    .phone-card-office {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 3px;
+    }
+    .phone-card-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .close-attr {
+      margin-top: 28px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Edge click zones (desktop only) */
+    .click-zone {
+      position: fixed;
+      top: 0;
+      bottom: 68px;
+      width: 44px;
+      z-index: 20;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .click-zone--prev { left: 0; }
+    .click-zone--next { right: 0; }
+
+    /* =====================================================================
+       FIXED SINGLE CHROME BAR
+       ===================================================================== */
+    .deck-chrome {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68px;
+      background: #06023a;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(14px, 2.5vw, 32px);
+      gap: 12px;
+    }
+    .chrome-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .chrome-brand img {
+      height: 28px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+    .chrome-slide-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chrome-dot {
+      width: 28px;
+      height: 44px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chrome-dot::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      transition: width 220ms var(--ease), background 220ms var(--ease);
+    }
+    .chrome-dot[aria-current="true"]::after {
+      width: 24px;
+      background: var(--amber);
+    }
+    .chrome-dot:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: -4px;
+      border-radius: 6px;
+    }
+    .chrome-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .chrome-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      min-width: 58px;
+      text-align: center;
+    }
+    .chrome-btn {
+      min-width: 48px;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    }
+    .chrome-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--amber);
+    }
+    .chrome-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .chrome-btn:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       RESPONSIVE (TABLET & MOBILE 390px)
+       ===================================================================== */
+    @media (max-width: 1080px) {
+      .split-2,
+      .score-layout {
+        grid-template-columns: 1fr;
+      }
+      .preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .photo-feature {
+        min-height: 240px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .slide {
+        justify-content: flex-start;
+        padding: 24px 20px 32px;
+      }
+      .cover-meta-grid,
+      .feature-grid-4,
+      .preview-grid,
+      .timeline-grid,
+      .steps-grid,
+      .phone-cards {
+        grid-template-columns: 1fr;
+      }
+      .launch-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cover-logo,
+      .close-logo {
+        height: 48px;
+      }
+      .chrome-slide-name,
+      .chrome-dots,
+      .chrome-fs-label,
+      .click-zone {
+        display: none;
+      }
+      .chrome-btn-label {
+        display: none;
+      }
+      .deck-btn {
+        width: 100%;
+      }
+      .preview-thumb {
+        height: 156px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .deck-progress-fill, .bar-fill, .deck-btn, .preview-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-progress" aria-hidden="true">
+    <div class="deck-progress-fill" id="progress-fill"></div>
+  </div>
+
+  <button type="button" class="click-zone click-zone--prev" id="zone-prev" aria-label="Previous slide"></button>
+  <button type="button" class="click-zone click-zone--next" id="zone-next" aria-label="Next slide"></button>
+
+  <main class="deck-stage" id="deck-stage" aria-live="polite">
+
+    <!-- ===================================================================
+         SLIDE 1: COVER
+         =================================================================== -->
+    <section class="slide slide--dark is-active" data-title="Cover" aria-label="Slide 1: Cover">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="img/commercial-fire-sprinkler-system.jpeg" alt="" />
+      </div>
+      <div class="slide-inner">
+        <img src="img/logo-on-dark.png" alt="Crisp-LaDew Fire Protection" class="cover-logo" />
+        <div class="cover-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+          Website Redesign &amp; SEO/AEO Strategy
+        </div>
+        <h1 class="slide-title slide-title--hero">Crisp-LaDew Fire Protection — Website Redesign &amp; SEO/AEO Strategy</h1>
+        <p class="slide-lead">A fast, commercial-first website honoring Crisp-LaDew&rsquo;s 1933 Fort Worth heritage &mdash; built to convert facility managers faster and make your team easy to find in search and AI answers.</p>
+        <div class="cover-meta-grid">
+          <div class="cover-meta-card">
+            <span class="icon-badge icon-badge--glass" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <div>
+              <span class="cover-meta-label">Date</span>
+              <span class="cover-meta-val">December 23, 2026</span>
+            </div>
+          </div>
+          <div class="cover-meta-card">
+            <span class="icon-badge icon-badge--glass" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </span>
+            <div>
+              <span class="cover-meta-label">Prepared For</span>
+              <span class="cover-meta-val">Crisp-LaDew Fire Protection Co. Inc.</span>
+            </div>
+          </div>
+          <div class="cover-meta-card">
+            <span class="icon-badge icon-badge--glass" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <div>
+              <span class="cover-meta-label">Prepared By</span>
+              <span class="cover-meta-val">The Tribe Maker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 2: WHY THIS REDESIGN
+         =================================================================== -->
+    <section class="slide slide--paper" data-title="Why This Redesign" aria-label="Slide 2: Why This Redesign">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> The Opportunity</p>
+        <h2 class="slide-title">Why this redesign matters now</h2>
+        <p class="slide-lead">Your reputation across Fort Worth, Dallas, and Texas commercial projects goes back to 1933. Your website should carry that same authority without WordPress slowdowns or broken search signals.</p>
+        <div class="split-2">
+          <div class="point-list">
+            <div class="point-card">
+              <span class="icon-badge icon-badge--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <div>
+                <h3>Move Off WordPress to a Fast Commercial Platform</h3>
+                <p>Replace aging page builders and plugin overhead with a clean static architecture that loads quickly for facility managers in the field.</p>
+              </div>
+            </div>
+            <div class="point-card">
+              <span class="icon-badge icon-badge--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <h3>Honor Your 1933 Fort Worth Heritage</h3>
+                <p>Present Crisp-LaDew&rsquo;s four integrated fire protection pillars and landmark Texas projects with clear, confident commercial positioning.</p>
+              </div>
+            </div>
+            <div class="point-card">
+              <span class="icon-badge icon-badge--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <div>
+                <h3>Fix Broken Sitemap &amp; Analytics Tracking</h3>
+                <p>Restore Google Analytics (<code>G-PTCWTFBNDJ</code>) across every page and publish a clean <code>sitemap.xml</code> so search engines index every service.</p>
+              </div>
+            </div>
+            <div class="point-card">
+              <span class="icon-badge icon-badge--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </span>
+              <div>
+                <h3>Eliminate Leftover Pages &amp; Duplicate URLs</h3>
+                <p>Cleanly remove leftover third-party pages, dead 404 links, and duplicate blog URLs so every click stays focused on Crisp-LaDew.</p>
+              </div>
+            </div>
+          </div>
+          <div class="photo-feature">
+            <img src="img/photo-pump-tech.png" alt="Crisp-LaDew Fire Protection commercial fire pump technician" />
+            <div class="photo-feature-caption">
+              <div class="photo-feature-stat">Est. 1933</div>
+              <p>Serving Fort Worth, Dallas, and commercial &amp; industrial properties across Texas with integrated fire sprinklers, alarms, suppression, and inspections.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 3: YOUR NEW WEBSITE PROTOTYPE
+         =================================================================== -->
+    <section class="slide slide--surface" data-title="Your New Website Prototype" aria-label="Slide 3: Your New Website Prototype">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> What You&rsquo;re Reviewing Today</p>
+        <h2 class="slide-title">Your new website prototype is live &amp; interactive</h2>
+        <p class="slide-lead">Every page and interactive tool is built strictly around Crisp-LaDew&rsquo;s documented services, offices, and technical expertise &mdash; ready to click through on desktop or phone.</p>
+        <div class="feature-grid-4">
+          <div class="feature-card">
+            <span class="icon-badge icon-badge--navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <div>
+              <h3>All 83 Pages Off WordPress</h3>
+              <p>All 31 core service &amp; company pages plus all 52 technical blog articles preserved at their exact web addresses to protect existing search equity.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="icon-badge icon-badge--red" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <div>
+              <h3>Interactive Request for Service Wizard</h3>
+              <p>4-step guided intake covering inspections, repairs, commercial construction bids, and monitoring across 19 documented Crisp-LaDew systems &mdash; launchable from any page.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="icon-badge icon-badge--navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Interactive Texas &amp; DFW Service Area Map</h3>
+              <p>Clickable Fort Worth headquarters, Dallas office, and documented Texas project cities that pre-fill the service request form for the selected city.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <span class="icon-badge icon-badge--red" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <div>
+              <h3>Interactive Blog + FAQs on Every Page</h3>
+              <p>Live search, topic filtering, and reading times across all 52 verbatim technical articles &mdash; plus tailored interactive FAQs on all 83 pages.</p>
+            </div>
+          </div>
+        </div>
+        <div class="launch-banner">
+          <div class="launch-banner-left">
+            <span class="icon-badge icon-badge--amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <h3>Clear Path to Go Live</h3>
+              <p>Walk through the live preview together, confirm your open business details and photos, approve the final polish, and launch off WordPress with full redirects active.</p>
+            </div>
+          </div>
+          <a href="index.html" target="_blank" rel="noopener" class="deck-btn deck-btn--amber">Open Live Prototype &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 4: PREVIEW
+         =================================================================== -->
+    <section class="slide slide--paper" data-title="Preview" aria-label="Slide 4: Preview">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> Interactive Walkthrough</p>
+        <h2 class="slide-title">Preview key pages live</h2>
+        <p class="slide-lead">Click any card below to open the live prototype page in a new tab and test the navigation, interactive tools, and mobile layout.</p>
+        <div class="preview-grid">
+          <a href="index.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/commercial-fire-sprinkler-system.jpeg" alt="Crisp-LaDew Home page preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Home</h3>
+                <p>Commercial-first hero, Quick Service Launcher, 4-pillar Systems Explorer &amp; Texas map.</p>
+              </div>
+              <span class="preview-link-cta">Open Home &rarr;</span>
+            </div>
+          </a>
+
+          <a href="crisp-ladew-products-services/index.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/photo-pump-2.png" alt="Products and Services page preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Products &amp; Services</h3>
+                <p>Sprinklers, alarms, special suppression, and NFPA 25/72 inspections in one clear hub.</p>
+              </div>
+              <span class="preview-link-cta">Open Products &amp; Services &rarr;</span>
+            </div>
+          </a>
+
+          <a href="fire-sprinkler-systems/index.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/indoor-sprinkler-system.jpeg" alt="Fire Sprinkler Systems page preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Fire Sprinkler Systems</h3>
+                <p>Dedicated commercial &amp; industrial sprinkler design, fabrication, installation, and ITM.</p>
+              </div>
+              <span class="preview-link-cta">Open Fire Sprinklers &rarr;</span>
+            </div>
+          </a>
+
+          <a href="contact/index.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/Crisp-LaDew-Fort-Worth-Fire-Security-Inspection.jpg" alt="Contact and Service Request page preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Contact &amp; Service Request</h3>
+                <p>Inline 4-step Request for Service wizard, Fort Worth &amp; Dallas numbers, and Texas map.</p>
+              </div>
+              <span class="preview-link-cta">Open Contact &amp; Request &rarr;</span>
+            </div>
+          </a>
+
+          <a href="blog/index.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/fire-alarm-inspection.jpeg" alt="Resources and Blog page preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Resources &amp; Blog</h3>
+                <p>Searchable library preserving all 52 technical fire-protection articles with topic filters.</p>
+              </div>
+              <span class="preview-link-cta">Open Resources &amp; Blog &rarr;</span>
+            </div>
+          </a>
+
+          <a href="brand.html" target="_blank" rel="noopener" class="preview-card">
+            <div class="preview-thumb">
+              <img src="img/hero-pump-alt.jpg" alt="Brand Guide preview" />
+            </div>
+            <div class="preview-body">
+              <div>
+                <h3>Brand Guide</h3>
+                <p>Official navy &amp; red palette, typography, logo rules, and downloadable Brand Standards PDF.</p>
+              </div>
+              <span class="preview-link-cta">Open Brand Guide &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 5: HOMEPAGE STORY VIDEO
+         =================================================================== -->
+    <section class="slide slide--navy" data-title="Homepage Story Video" aria-label="Slide 5: Homepage Story Video" id="slide-video">
+      <div class="slide-inner">
+        <div class="video-stage-wrap">
+          <p class="kicker"><span class="kicker-dot"></span> Homepage story video</p>
+          <h2 class="slide-title">What this could look like on your site</h2>
+          <p class="slide-lead">A crisp, silent 15-second motion story in Crisp-LaDew&rsquo;s colors and typography &mdash; designed to communicate your 1933 heritage, integrated systems, and service request path at a glance.</p>
+
+          <div class="video-frame is-placeholder" id="story-video-frame">
+            <video id="story-video" muted autoplay loop controls playsinline preload="metadata" poster="video/homepage-story-poster.jpg">
+              <source src="video/homepage-story.mp4" type="video/mp4" />
+            </video>
+            <div class="video-placeholder" id="story-video-placeholder">
+              <img src="img/hero-pump-alt.jpg" alt="" class="video-placeholder-bg" aria-hidden="true" />
+              <div class="video-placeholder-content">
+                <img src="img/logo-on-dark.png" alt="Crisp-LaDew Fire Protection" class="video-placeholder-logo" />
+                <div class="video-play-ring" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </div>
+                <span class="video-status-pill">16:9 Silent Brand Story &middot; In Production</span>
+                <p>15-second silent brand-story video is in production and will play here automatically</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 6: SEO — BUILT TO BE FOUND
+         =================================================================== -->
+    <section class="slide slide--paper" data-title="SEO — Built to Be Found" aria-label="Slide 6: SEO — Built to Be Found">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> Search Engine Optimization</p>
+        <h2 class="slide-title">SEO &mdash; Built to Be Found</h2>
+        <p class="slide-lead">Moving off WordPress fixes the technical foundations search engines rely on while protecting every existing service and article URL.</p>
+
+        <div class="score-layout">
+          <div class="chart-panel chart-panel--light">
+            <div>
+              <div class="score-big-row">
+                <div>
+                  <div class="score-big-label" style="color: var(--accent);">SEO Checklist Readiness</div>
+                  <div class="score-big-num" style="color: var(--brand);">18% &rarr; 82%</div>
+                </div>
+                <span class="icon-badge icon-badge--red" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+
+              <div class="bar-group" style="margin-top: 22px;">
+                <div>
+                  <div class="bar-item-head">
+                    <span>Live WordPress (crispladewfire.com)</span>
+                    <span class="bar-pct" style="color: var(--muted);">18%</span>
+                  </div>
+                  <div class="bar-track" role="img" aria-label="Live WordPress SEO checklist readiness: 18 percent">
+                    <div class="bar-fill bar-fill--live" style="width: 18%;">18%</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>New Prototype (Off WordPress)</span>
+                    <span class="bar-pct" style="color: var(--accent);">82%</span>
+                  </div>
+                  <div class="bar-track" role="img" aria-label="New Prototype SEO checklist readiness: 82 percent">
+                    <div class="bar-fill bar-fill--proto-seo" style="width: 82%;">82%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="chart-footnote"><strong>Verified Readiness Audit:</strong> Overall checklist score rises from <strong>20 / 100</strong> (0 Pass, 9 Partial, 13 Fail) to <strong>86 / 100</strong> (16 Pass, 2 Partial, 4 Go-Live items, 0 Fail) across 22 verified checks. Readiness audit only &mdash; zero invented rankings or traffic claims.</p>
+              <div class="btn-row" style="margin-top: 16px;">
+                <a href="CrispLaDew-SEO-AEO-Compare.html" target="_blank" rel="noopener" class="deck-btn deck-btn--primary">Open Live vs. Prototype SEO/AEO Compare &rarr;</a>
+                <a href="CrispLaDew-SEO-Summary.html" target="_blank" rel="noopener" class="deck-btn deck-btn--outline-dark">Executive Summary</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wins-stack">
+            <div class="win-item win-item--light">
+              <span class="icon-badge icon-badge--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div>
+                <h3>Clean <code>sitemap.xml</code> Covering All 83 Pages</h3>
+                <p>Replaces the broken WordPress sitemap so Google can crawl every service and technical article cleanly.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--light">
+              <span class="icon-badge icon-badge--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </span>
+              <div>
+                <h3>Google Analytics Restored Across the Site</h3>
+                <p>GA4 tag <code>G-PTCWTFBNDJ</code> is verified in place on every page so performance is measured from day one.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--light">
+              <span class="icon-badge icon-badge--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+              </span>
+              <div>
+                <h3>76 Redirects (301) &amp; 36 Clean Removals (410)</h3>
+                <p>Every legacy URL is mapped to preserve search equity while cleanly retiring leftover third-party and duplicate pages.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--light">
+              <span class="icon-badge icon-badge--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              </span>
+              <div>
+                <h3>Semantic <code>H1</code>, Open Graph &amp; <code>twitter:card</code></h3>
+                <p>Every page carries one clear headline, unique meta description, Open Graph tags, and social card metadata.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--light">
+              <span class="icon-badge icon-badge--navy" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </span>
+              <div>
+                <h3>Descriptive Image Alt Text &amp; Clean Mobile HTML</h3>
+                <p>100% of images include alt text and every page uses clean, lightweight mobile-first markup off WordPress.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 7: AEO — BUILT TO BE RECOMMENDED
+         =================================================================== -->
+    <section class="slide slide--navy" data-title="AEO — Built to Be Recommended" aria-label="Slide 7: AEO — Built to Be Recommended">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> Answer Engine Optimization</p>
+        <h2 class="slide-title">AEO &mdash; Built to Be Recommended</h2>
+        <p class="slide-lead">Facility managers increasingly ask AI assistants and voice search who handles commercial NFPA inspections and fire sprinklers in DFW. Your new site gives them clear, structured answers.</p>
+
+        <div class="score-layout">
+          <div class="chart-panel chart-panel--dark">
+            <div>
+              <div class="score-big-row">
+                <div>
+                  <div class="score-big-label" style="color: var(--amber);">AEO Checklist Readiness</div>
+                  <div class="score-big-num" style="color: #ffffff;">25% &rarr; 94%</div>
+                </div>
+                <span class="icon-badge icon-badge--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+
+              <div class="bar-group" style="margin-top: 22px;">
+                <div>
+                  <div class="bar-item-head">
+                    <span>Live WordPress (crispladewfire.com)</span>
+                    <span class="bar-pct" style="color: rgba(255,255,255,0.72);">25%</span>
+                  </div>
+                  <div class="bar-track" role="img" aria-label="Live WordPress AEO checklist readiness: 25 percent">
+                    <div class="bar-fill bar-fill--live" style="width: 25%;">25%</div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-item-head">
+                    <span>New Prototype (Off WordPress)</span>
+                    <span class="bar-pct" style="color: var(--amber);">94%</span>
+                  </div>
+                  <div class="bar-track" role="img" aria-label="New Prototype AEO checklist readiness: 94 percent">
+                    <div class="bar-fill bar-fill--proto-aeo" style="width: 94%;">94%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="chart-footnote"><strong>Verified AEO Audit (8 checks):</strong> Zero fail items on the new prototype. Final go-live credential and Google review slots are ready for your confirmed details at launch.</p>
+              <div class="btn-row" style="margin-top: 16px;">
+                <a href="CrispLaDew-SEO-AEO-Compare.html" target="_blank" rel="noopener" class="deck-btn deck-btn--amber">Open SEO/AEO Compare (AEO View) &rarr;</a>
+                <a href="CrispLaDew-SEO-Gap-Report.html" target="_blank" rel="noopener" class="deck-btn deck-btn--outline-light">View Gap Report</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wins-stack">
+            <div class="win-item win-item--dark">
+              <span class="icon-badge icon-badge--glass" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <div>
+                <h3>Interactive FAQs + <code>FAQPage</code> Schema on 83/83 Pages</h3>
+                <p>Every service page and resource article answers common commercial fire-protection questions in structured Q&amp;A format.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--dark">
+              <span class="icon-badge icon-badge--glass" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div>
+                <h3>Complete Structured Data (<code>JSON-LD</code>)</h3>
+                <p><code>LocalBusiness</code>, <code>Service</code>, <code>Article</code>, and <code>BreadcrumbList</code> markup clearly define what Crisp-LaDew installs, inspects, and repairs.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--dark">
+              <span class="icon-badge icon-badge--glass" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+              <div>
+                <h3>Plain, Direct Answers for Commercial Buyers</h3>
+                <p>Clear service scopes, NFPA 25/72 inspection guidance, and direct Fort Worth &amp; Dallas phone lines without marketing fluff.</p>
+              </div>
+            </div>
+
+            <div class="win-item win-item--dark">
+              <span class="icon-badge icon-badge--glass" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+              </span>
+              <div>
+                <h3>Clean Single Company Identity (Founded 1933)</h3>
+                <p>Removing unrelated leftover pages ensures search and AI engines associate your domain exclusively with Crisp-LaDew Fire Protection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 8: WHAT'S NEXT AFTER TODAY
+         =================================================================== -->
+    <section class="slide slide--surface" data-title="What's Next After Today" aria-label="Slide 8: What's Next After Today">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> Smooth Path to Launch</p>
+        <h2 class="slide-title">What&rsquo;s next after today</h2>
+        <p class="slide-lead">A straightforward, four-step transition from today&rsquo;s review to launching your new website off WordPress with zero disruption to your phones or search visibility.</p>
+
+        <div class="timeline-grid">
+          <div class="timeline-card">
+            <div class="timeline-step-head">
+              <span class="timeline-num">01</span>
+              <span class="icon-badge icon-badge--soft" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+            </div>
+            <h3>Review &amp; Feedback</h3>
+            <p>Walk through the live prototype on desktop and phone, test the service wizard and map, and flag any copy or visual tweaks.</p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-step-head">
+              <span class="timeline-num">02</span>
+              <span class="icon-badge icon-badge--soft" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3>Confirm Open Details &amp; Logos</h3>
+            <p>Verify Texas State Fire Marshal license numbers, project logo permissions, and any authentic truck, facility, or team photos you want featured.</p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-step-head">
+              <span class="timeline-num">03</span>
+              <span class="icon-badge icon-badge--soft" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+            </div>
+            <h3>Final Polish &amp; Quality Check</h3>
+            <p>Apply your approved edits, add the finished homepage story video, and verify every link, form, and phone screen before go-live.</p>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-step-head">
+              <span class="timeline-num">04</span>
+              <span class="icon-badge icon-badge--red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </span>
+            </div>
+            <h3>Launch Off WordPress</h3>
+            <p>Publish to <strong>crispladewfire.com</strong> with all 76 redirects, 36 clean removals, sitemap submission, and Google Analytics verified live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 9: RECOMMENDED NEXT STEPS
+         =================================================================== -->
+    <section class="slide slide--paper" data-title="Recommended Next Steps" aria-label="Slide 9: Recommended Next Steps">
+      <div class="slide-inner">
+        <p class="kicker"><span class="kicker-dot"></span> Action Plan</p>
+        <h2 class="slide-title">Recommended next steps</h2>
+        <p class="slide-lead">Four clear decisions to take Crisp-LaDew from today&rsquo;s prototype review to a clean, confident launch.</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num-box" aria-hidden="true">1</div>
+            <div>
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Walk Through the Live Prototype &amp; Service Wizard
+              </h3>
+              <p>Review the homepage, service pillars, Texas service area map, and 4-step Request for Service wizard together to confirm the customer flow.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-box" aria-hidden="true">2</div>
+            <div>
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                Confirm Open Business Details &amp; Logo Permissions
+              </h3>
+              <p>Confirm Texas license numbers, NICET credentials, landmark project logo permissions, and any preferred Crisp-LaDew fleet or team photos.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-box" aria-hidden="true">3</div>
+            <div>
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Approve Copy &amp; Design Direction
+              </h3>
+              <p>Sign off on the brand guide, page copy, and FAQ answers across all 83 pages so everything reflects your team&rsquo;s exact voice.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-box" aria-hidden="true">4</div>
+            <div>
+              <h3>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Schedule Launch Off WordPress
+              </h3>
+              <p>Pick your preferred go-live date so we can switch DNS cleanly with full redirect protection, sitemap indexing, and GA4 tracking active.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 10: CLOSE
+         =================================================================== -->
+    <section class="slide slide--dark" data-title="Close" aria-label="Slide 10: Close">
+      <div class="slide-bg" aria-hidden="true">
+        <img src="img/fire-hydrant-repair.jpg" alt="" />
+      </div>
+      <div class="slide-inner">
+        <div class="close-wrap">
+          <img src="img/logo-on-dark.png" alt="Crisp-LaDew Fire Protection" class="close-logo" />
+          <p class="kicker" style="justify-content: center;"><span class="kicker-dot"></span> Let&rsquo;s Walk Through It</p>
+          <h2 class="slide-title slide-title--hero" style="margin-left: auto; margin-right: auto;">Ready to review together</h2>
+          <p class="slide-lead" style="margin-left: auto; margin-right: auto;">Explore the live prototype, test the interactive Request for Service wizard, and review the verified SEO/AEO comparison side by side.</p>
+
+          <div class="phone-cards">
+            <a href="tel:8175723663" class="phone-card">
+              <span class="icon-badge icon-badge--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <span class="phone-card-office">Fort Worth Headquarters</span>
+                <span class="phone-card-num">(817) 572-3663</span>
+              </div>
+            </a>
+
+            <a href="tel:2143491927" class="phone-card">
+              <span class="icon-badge icon-badge--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <span class="phone-card-office">Dallas Office</span>
+                <span class="phone-card-num">(214) 349-1927</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="btn-row" style="justify-content: center;">
+            <a href="https://crispladew.clientreview.co" target="_blank" rel="noopener" class="deck-btn deck-btn--primary">Open Live Prototype &rarr;</a>
+            <a href="CrispLaDew-SEO-AEO-Compare.html" target="_blank" rel="noopener" class="deck-btn deck-btn--amber">SEO/AEO Compare</a>
+            <a href="https://www.crisp-solutions.com/fpg/home.php" target="_blank" rel="noopener" class="deck-btn deck-btn--outline-light">Fire Pro Go Client Portal</a>
+          </div>
+
+          <p class="close-attr">Prepared for Crisp-LaDew Fire Protection Co. Inc. &middot; Prepared by The Tribe Maker &middot; December 23, 2026</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SINGLE FIXED CHROME BAR -->
+  <footer class="deck-chrome" role="navigation" aria-label="Presentation Controls">
+    <div class="chrome-brand">
+      <img src="img/logo-on-dark.png" alt="Crisp-LaDew" />
+      <span class="chrome-slide-name" id="chrome-slide-name">Cover</span>
+    </div>
+
+    <div class="chrome-dots" id="chrome-dots" aria-label="Slide pagination"></div>
+
+    <div class="chrome-controls">
+      <span class="chrome-counter" id="chrome-counter" aria-live="off">01 / 10</span>
+      <button type="button" class="chrome-btn" id="btn-prev" aria-label="Previous slide">
+        <span aria-hidden="true">&larr;</span>
+        <span class="chrome-btn-label">Prev</span>
+      </button>
+      <button type="button" class="chrome-btn" id="btn-next" aria-label="Next slide">
+        <span class="chrome-btn-label">Next</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+      <button type="button" class="chrome-btn" id="btn-fs" aria-label="Toggle fullscreen (F)" title="Fullscreen (F)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span class="chrome-fs-label">Full</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progressFill = document.getElementById('progress-fill');
+      const slideNameEl = document.getElementById('chrome-slide-name');
+      const counterEl = document.getElementById('chrome-counter');
+      const dotsWrap = document.getElementById('chrome-dots');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnFs = document.getElementById('btn-fs');
+      const zonePrev = document.getElementById('zone-prev');
+      const zoneNext = document.getElementById('zone-next');
+
+      const storyFrame = document.getElementById('story-video-frame');
+      const storyVideo = document.getElementById('story-video');
+      let videoReady = false;
+
+      if (storyVideo && storyFrame) {
+        const markReady = () => {
+          videoReady = true;
+          storyFrame.classList.remove('is-placeholder');
+          storyFrame.classList.add('has-video');
+        };
+        const markMissing = () => {
+          videoReady = false;
+          storyFrame.classList.remove('has-video');
+          storyFrame.classList.add('is-placeholder');
+        };
+        storyVideo.addEventListener('loadeddata', markReady);
+        storyVideo.addEventListener('canplay', markReady);
+        storyVideo.addEventListener('error', markMissing);
+        const src = storyVideo.querySelector('source');
+        if (src) src.addEventListener('error', markMissing);
+      }
+
+      // Build dots
+      const dots = slides.map((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chrome-dot';
+        b.setAttribute('aria-label', 'Go to slide ' + (i + 1) + ': ' + (s.dataset.title || ''));
+        b.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      let current = 0;
+
+      // Support initial hash like #slide-5 or #5
+      const hashMatch = window.location.hash.match(/(\d+)/);
+      if (hashMatch) {
+        const n = parseInt(hashMatch[1], 10) - 1;
+        if (n >= 0 && n < total) current = n;
+      }
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+      function handleVideoSlide(index) {
+        if (!storyVideo) return;
+        const isVideoSlide = slides[index] && slides[index].id === 'slide-video';
+        if (isVideoSlide) {
+          if (videoReady) {
+            try {
+              storyVideo.currentTime = 0;
+              storyVideo.play().catch(() => {});
+            } catch (_) {}
+          }
+        } else {
+          try { storyVideo.pause(); } catch (_) {}
+        }
+      }
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        current = index;
+        slides.forEach((s, i) => {
+          const active = i === current;
+          s.classList.toggle('is-active', active);
+          s.setAttribute('aria-hidden', active ? 'false' : 'true');
+          if (active) s.scrollTop = 0;
+        });
+        dots.forEach((d, i) => {
+          if (i === current) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
+        });
+        const title = slides[current].dataset.title || ('Slide ' + (current + 1));
+        slideNameEl.textContent = title;
+        counterEl.textContent = pad(current + 1) + ' / ' + pad(total);
+        progressFill.style.width = (((current + 1) / total) * 100) + '%';
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        if (zonePrev) zonePrev.style.pointerEvents = current === 0 ? 'none' : 'auto';
+        if (zoneNext) zoneNext.style.pointerEvents = current === total - 1 ? 'none' : 'auto';
+        handleVideoSlide(current);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      if (zonePrev) zonePrev.addEventListener('click', () => goTo(current - 1));
+      if (zoneNext) zoneNext.addEventListener('click', () => goTo(current + 1));
+      btnFs.addEventListener('click', toggleFullscreen);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === ' ') {
+          if (tag === 'A' || tag === 'BUTTON' || tag === 'VIDEO') return;
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      goTo(current);
+    })();
+  </script>
+</body>
+</html>

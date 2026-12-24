@@ -1,0 +1,306 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Barlow;src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-Regular.ttf');font-weight:400}
+@font-face{font-family:Barlow;src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-Medium.ttf');font-weight:500}
+@font-face{font-family:Barlow;src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-SemiBold.ttf');font-weight:600}
+@font-face{font-family:Barlow;src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-Bold.ttf');font-weight:700}
+@font-face{font-family:Barlow;src:url('file:///usr/share/fonts/truetype/sand-box/google/Barlow/Barlow-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:Inter;src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0a0356}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#0a0356}
+.scene{position:absolute;inset:0;overflow:hidden}
+#b1{z-index:5}#b2{z-index:4}#b3{z-index:3}#b4{z-index:2}#b5{z-index:1}
+img{display:block}
+.barlow{font-family:Barlow,sans-serif}
+.inter{font-family:Inter,sans-serif}
+
+/* ---------- Beat 1 ---------- */
+#b1{background:#0a0356}
+#b1 .ph{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;object-position:50% 45%;transform-origin:62% 50%}
+#b1 .grad{position:absolute;inset:0;background:
+  linear-gradient(90deg, rgba(10,3,86,.97) 0%, rgba(10,3,86,.94) 34%, rgba(10,3,86,.70) 58%, rgba(10,3,86,.30) 100%),
+  linear-gradient(0deg, rgba(6,2,58,.75) 0%, rgba(6,2,58,0) 40%)}
+#b1 .grid{position:absolute;inset:0;opacity:.10;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:80px 80px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 60%)}
+#b1 .content{position:absolute;left:84px;top:0;bottom:0;width:760px;display:flex;flex-direction:column;justify-content:center}
+#b1 .logoRow{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+#b1 .logoRow img{height:84px;width:auto}
+#b1 .eyebrow{font-family:Inter;font-weight:600;font-size:17px;letter-spacing:.22em;color:#f9a120;text-transform:uppercase}
+#b1 h1{font-family:Barlow;font-weight:800;font-size:92px;line-height:.98;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+#b1 h1 .ln{display:block;overflow:hidden}
+#b1 h1 .ln>span{display:block}
+#b1 h1 .amber{color:#f9a120}
+#b1 .rule{height:7px;width:168px;background:#c60000;margin:30px 0 24px;transform-origin:left center;position:relative}
+#b1 .rule i{position:absolute;left:180px;top:0;height:7px;width:44px;background:#f9a120}
+#b1 .sub{font-family:Inter;font-weight:500;font-size:25px;color:#eceaf6;letter-spacing:.01em}
+#b1 .edge{position:absolute;right:0;top:0;bottom:0;width:12px;background:linear-gradient(#c60000 0 62%,#f9a120 62% 100%)}
+
+/* ---------- Beat 2 ---------- */
+#b2{background:#f6f5f1}
+#b2 .panel{position:absolute;left:0;top:0;bottom:0;width:640px;background:#0a0356;clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
+#b2 .panelRule{position:absolute;left:0;top:0;bottom:0;width:640px;background:#c60000;clip-path:polygon(100% 0,calc(100% + 12px) 0,calc(100% - 58px) 100%,calc(100% - 70px) 100%)}
+#b2 .amberBar{position:absolute;left:0;top:0;width:12px;height:100%;background:#f9a120}
+#b2 .txt{position:absolute;left:84px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center}
+#b2 .eyebrow{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.24em;color:#f9a120;text-transform:uppercase;margin-bottom:22px}
+#b2 h2{font-family:Barlow;font-weight:800;font-size:76px;line-height:.98;color:#fff;letter-spacing:-.01em}
+#b2 h2 span{display:block}
+#b2 h2 .red{color:#f9a120}
+#b2 .rule{height:6px;width:120px;background:#f9a120;margin:30px 0 28px;transform-origin:left}
+#b2 .chips{display:flex;flex-wrap:wrap;gap:12px;width:440px}
+#b2 .chip{font-family:Barlow;font-weight:600;font-size:22px;color:#fff;border:2px solid rgba(255,255,255,.38);padding:7px 18px 8px;border-radius:4px;letter-spacing:.02em}
+#b2 .chip.hl{border-color:#e2383f;background:rgba(198,0,0,.28)}
+.card{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 26px 60px rgba(13,19,33,.30);background:#fff}
+.card .inner{position:absolute;inset:0;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:0;bottom:0;background:#c60000;color:#fff;font-family:Barlow;font-weight:700;font-size:19px;letter-spacing:.06em;padding:7px 16px 8px;text-transform:uppercase}
+#c1{left:640px;top:64px;width:560px;height:330px;border-top:6px solid #f9a120}
+#c2{left:790px;top:330px;width:420px;height:326px;border:6px solid #f6f5f1;border-top:6px solid #c60000}
+#b2 .bggrid{position:absolute;right:0;top:0;width:700px;height:720px;opacity:.55;background-image:linear-gradient(rgba(10,3,86,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(10,3,86,.07) 1px,transparent 1px);background-size:40px 40px}
+
+/* ---------- Beat 3 ---------- */
+#b3{background:#f6f5f1}
+#b3 .bggrid{position:absolute;inset:0;background-image:linear-gradient(rgba(10,3,86,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(10,3,86,.055) 1px,transparent 1px);background-size:48px 48px}
+#b3 .top{position:absolute;left:0;right:0;top:0;height:10px;background:#0a0356}
+#b3 .top i{position:absolute;left:0;top:0;height:10px;width:220px;background:#c60000}
+#b3 .head{position:absolute;left:0;right:0;top:78px;text-align:center}
+#b3 .eyebrow{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.26em;color:#c60000;text-transform:uppercase;margin-bottom:12px}
+#b3 h2{font-family:Barlow;font-weight:800;font-size:68px;line-height:1;color:#0a0356;letter-spacing:-.01em}
+#b3 .track{position:absolute;left:160px;width:960px;top:372px;height:6px;background:#dcd9d0}
+#b3 .trackFill{position:absolute;left:160px;top:372px;height:6px;width:960px;background:linear-gradient(90deg,#c60000,#f9a120);transform-origin:left}
+.step{position:absolute;top:300px;width:260px;text-align:center}
+.step .node{width:150px;height:150px;margin:0 auto;border-radius:50%;background:#0a0356;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 16px 40px rgba(10,3,86,.20)}
+.step .node svg{width:70px;height:70px}
+.step .ring{position:absolute;inset:-9px;border-radius:50%;border:4px solid #f9a120}
+.step .num{position:absolute;top:-14px;right:38px;width:44px;height:44px;border-radius:50%;background:#c60000;color:#fff;font-family:Barlow;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;border:3px solid #f6f5f1}
+.step h3{font-family:Barlow;font-weight:800;font-size:42px;color:#0a0356;margin-top:34px;line-height:1}
+.step p{font-family:Inter;font-weight:500;font-size:19px;color:#334155;margin-top:8px}
+
+/* ---------- Beat 4 ---------- */
+#b4{background:#0a0356}
+#b4 .bggrid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
+#b4 .head{position:absolute;left:0;right:0;top:70px;text-align:center}
+#b4 .eyebrow{font-family:Inter;font-weight:600;font-size:16px;letter-spacing:.26em;color:#f9a120;text-transform:uppercase;margin-bottom:12px}
+#b4 h2{font-family:Barlow;font-weight:800;font-size:62px;color:#fff;line-height:1}
+.stat{position:absolute;top:262px;width:262px;height:330px;background:#120a66;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.stat .top{position:absolute;left:0;right:0;top:0;height:7px;background:#f9a120;transform-origin:left}
+.stat.r .top{background:#e2383f}
+.stat .v{font-family:Barlow;font-weight:800;font-size:76px;color:#fff;line-height:1;margin:92px 0 0 30px;white-space:nowrap;letter-spacing:-.01em}
+.stat .v.sm{font-size:60px;margin-top:100px}
+#f4 .v{font-size:52px;margin-top:106px}
+.stat .ruleS{height:4px;width:54px;background:#f9a120;margin:26px 0 18px 32px}
+.stat.r .ruleS{background:#e2383f}
+.stat .l{font-family:Inter;font-weight:500;font-size:22px;color:#d9d7ee;margin-left:32px;line-height:1.3;padding-right:20px}
+
+/* ---------- Beat 5 ---------- */
+#b5{background:#0a0356}
+#b5 .bggrid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px}
+#b5 .diag{position:absolute;inset:0;background:repeating-linear-gradient(135deg, rgba(255,255,255,0) 0 118px, rgba(249,161,32,.07) 118px 120px)}
+#b5 .leftbar{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(#c60000 0 62%,#f9a120 62%)}
+#b5 .rightbar{position:absolute;right:0;top:0;bottom:0;width:14px;background:linear-gradient(#f9a120 0 38%,#c60000 38%)}
+#b5 .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#b5 .logo{height:128px;width:auto;margin-bottom:26px}
+#b5 h2{font-family:Barlow;font-weight:800;font-size:88px;color:#fff;line-height:1;letter-spacing:-.005em}
+#b5 .rule{position:relative;height:6px;width:200px;margin:26px 0 26px;overflow:hidden}
+#b5 .rule b{position:absolute;inset:0;background:linear-gradient(90deg,#c60000 0 70%,#f9a120 70%);transform-origin:center}
+#b5 .rule i{position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+#b5 .phone{font-family:Barlow;font-weight:700;font-size:58px;color:#f9a120;line-height:1;display:flex;align-items:center;gap:18px}
+#b5 .phone svg{width:44px;height:44px}
+#b5 .web{font-family:Inter;font-weight:600;font-size:30px;color:#fff;margin-top:18px;letter-spacing:.04em}
+</style></head>
+<body><div id="stage">
+
+<section class="scene" id="b1">
+  <img class="ph" src="../img/photo-pump-tech.png">
+  <div class="grad"></div><div class="grid"></div>
+  <div class="content">
+    <div class="logoRow"><img src="../img/logo-on-dark.png" alt=""><div class="eyebrow">Est. 1933 · Fort Worth, Texas</div></div>
+    <h1><span class="ln"><span>Protecting</span></span><span class="ln"><span>North Texas</span></span><span class="ln"><span class="amber">Since 1933</span></span></h1>
+    <div class="rule"><i></i></div>
+    <div class="sub">Crisp-LaDew Fire Protection Co. Inc. &nbsp;·&nbsp; Fort Worth, TX</div>
+  </div>
+  <div class="edge"></div>
+</section>
+
+<section class="scene" id="b2">
+  <div class="bggrid"></div>
+  <div class="card" id="c1"><div class="inner"><img src="../img/commercial-fire-sprinkler-system.jpeg" style="object-position:50% 45%"></div><div class="cap">Sprinklers</div></div>
+  <div class="card" id="c2"><div class="inner"><img src="../img/fire-alarm-inspection.jpeg" style="object-position:40% 50%"></div><div class="cap">Fire Alarms</div></div>
+  <div class="panel"></div><div class="panelRule"></div><div class="amberBar"></div>
+  <div class="txt">
+    <div class="eyebrow">Crisp-LaDew Fire Protection</div>
+    <h2><span>Commercial</span><span class="red">&amp; Industrial</span><span>Fire Protection</span></h2>
+    <div class="rule"></div>
+    <div class="chips"><div class="chip">Sprinklers</div><div class="chip">Fire Alarms</div><div class="chip">Suppression</div><div class="chip">Security</div></div>
+  </div>
+</section>
+
+<section class="scene" id="b3">
+  <div class="bggrid"></div><div class="top"><i></i></div>
+  <div class="head"><div class="eyebrow">How Working With Us Goes</div><h2>How We Work</h2></div>
+  <div class="track"></div><div class="trackFill"></div>
+  <div class="step" id="s1" style="left:70px"><div class="node"><div class="ring"></div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="10" width="38" height="46" rx="4"/><rect x="24" y="5" width="16" height="10" rx="2" fill="#f9a120" stroke="#f9a120"/><path d="M22 36l7 7 14-15" stroke="#f9a120"/></svg></div>
+    <div class="num">1</div><h3>Inspect</h3></div>
+  <div class="step" id="s2" style="left:330px"><div class="node"><div class="ring"></div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 10a13 13 0 0 0-12 18L10 46a5 5 0 0 0 7 7l18-18A13 13 0 0 0 53 22l-8 8-7-2-2-7z"/></svg></div>
+    <div class="num">2</div><h3>Repair</h3></div>
+  <div class="step" id="s3" style="left:590px"><div class="node"><div class="ring"></div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54h48"/><path d="M14 54V26l18-12 18 12v28" /><path d="M26 54V40h12v14" stroke="#f9a120"/><path d="M40 8h14v10" stroke="#f9a120"/></svg></div>
+    <div class="num">3</div><h3>Design-Build</h3></div>
+  <div class="step" id="s4" style="left:850px"><div class="node"><div class="ring"></div>
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z"/><path d="M22 32l7 7 13-14" stroke="#f9a120"/></svg></div>
+    <div class="num">4</div><h3>Comply</h3><p>Fire Pro Go portal</p></div>
+</section>
+
+<section class="scene" id="b4">
+  <div class="bggrid"></div>
+  <div class="head"><div class="eyebrow">Crisp-LaDew Fire Protection Co. Inc.</div><h2>By the Numbers</h2></div>
+  <div class="stat" id="f1" style="left:64px"><div class="top"></div><div class="v">1933</div><div class="ruleS"></div><div class="l">Founded in<br>Fort Worth</div></div>
+  <div class="stat r" id="f2" style="left:358px"><div class="top"></div><div class="v">4</div><div class="ruleS"></div><div class="l">Integrated<br>Life-Safety Pillars</div></div>
+  <div class="stat" id="f3" style="left:652px"><div class="top"></div><div class="v sm">20k&ndash;1M+</div><div class="ruleS"></div><div class="l">Sq Ft<br>Commercial Scale</div></div>
+  <div class="stat r" id="f4" style="left:946px"><div class="top"></div><div class="v sm">DFW &amp; TX</div><div class="ruleS"></div><div class="l">Footprint</div></div>
+</section>
+
+<section class="scene" id="b5">
+  <div class="bggrid"></div><div class="diag"></div><div class="leftbar"></div><div class="rightbar"></div>
+  <div class="wrap">
+    <img class="logo" src="../img/logo-on-dark.png" alt="">
+    <h2>Request Service</h2>
+    <div class="rule"><b></b><i></i></div>
+    <div class="phone"><svg viewBox="0 0 24 24" fill="#f9a120"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>(817) 572-3663</div>
+    <div class="web">crispladewfire.com</div>
+  </div>
+</section>
+
+</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const outC=x=>1-Math.pow(1-x,3);
+const ioQ=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const outQ=x=>1-Math.pow(1-x,4);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const lerp=(a,b,p)=>a+(b-a)*p;
+
+// transition windows
+const T1=[2.85,3.30], T2=[6.05,6.50], T3=[9.65,10.10], T4=[12.45,12.90];
+
+window.seek=function(t){
+  // ---------- Beat 1 ----------
+  const b1=$('#b1');
+  const p1=seg(t,0,3.3);
+  const ph=$('#b1 .ph');
+  ph.style.transform='scale('+lerp(1.04,1.16,p1)+') translate('+lerp(0,-1.6,p1)+'%, '+lerp(0,-1.0,p1)+'%)';
+  // headline lines: frame 0 fully visible; subtle settle (starts at 1)
+  $$('#b1 h1 .ln>span').forEach((el,i)=>{
+    const q=outC(seg(t,0.05+i*0.12,0.75+i*0.12));
+    el.style.transform='translateY('+lerp(0,0,q)+'px)';
+  });
+  // rule already full at frame 0; small amber block slides in after
+  const rr=outC(seg(t,0.25,0.95));
+  $('#b1 .rule i').style.transform='translateX('+lerp(-30,0,rr)+'px)';
+  $('#b1 .rule i').style.opacity=1;
+  const w1=ioQ(seg(t,T1[0],T1[1]));
+  b1.style.opacity=1;
+  b1.style.clipPath = w1>0 ? 'inset(0 '+(w1*100)+'% 0 0)' : 'none';
+
+  // ---------- Beat 2 ----------
+  const b2=$('#b2');
+  b2.style.visibility = t>=T1[0]-0.01 && t< T2[1]+0.01 ? 'visible':'hidden';
+  // panel slides in from left during/after wipe
+  const pp=outC(seg(t,2.95,3.75));
+  const px=lerp(-60,0,pp);
+  ['#b2 .panel','#b2 .panelRule'].forEach(s=>$(s).style.transform='translateX('+px+'px)');
+  const eb=outC(seg(t,3.2,3.9));
+  $('#b2 .eyebrow').style.opacity=eb; $('#b2 .eyebrow').style.transform='translateY('+lerp(14,0,eb)+'px)';
+  $$('#b2 h2 span').forEach((el,i)=>{
+    const q=outC(seg(t,3.25+i*0.13,4.05+i*0.13));
+    el.style.opacity=q; el.style.transform='translateX('+lerp(-40,0,q)+'px)';
+  });
+  const r2=outC(seg(t,3.7,4.4));
+  $('#b2 .rule').style.transform='scaleX('+r2+')';
+  $$('#b2 .chip').forEach((el,i)=>{
+    const q=outC(seg(t,3.95+i*0.14,4.55+i*0.14));
+    el.style.opacity=q; el.style.transform='translateY('+lerp(18,0,q)+'px)';
+  });
+  // cards
+  const k1=outC(seg(t,3.25,4.15)), k2=outC(seg(t,3.6,4.5));
+  const c1=$('#c1'), c2=$('#c2');
+  c1.style.opacity=k1; c1.style.transform='translateX('+lerp(120,0,k1)+'px)';
+  c2.style.opacity=k2; c2.style.transform='translateY('+lerp(120,0,k2)+'px)';
+  const z=seg(t,3.2,6.5);
+  $('#c1 img').style.transform='scale('+lerp(1.12,1.0,z)+')';
+  $('#c2 img').style.transform='scale('+lerp(1.0,1.10,z)+') translateX('+lerp(0,-2,z)+'%)';
+  $$('#b2 .cap').forEach((el,i)=>{const q=outC(seg(t,4.2+i*0.25,4.7+i*0.25)); el.style.transform='translateX('+lerp(-110,0,q)+'%)';});
+  // exit: wipe to beat 3 from right? vertical wipe upward
+  const w2=ioQ(seg(t,T2[0],T2[1]));
+  b2.style.clipPath = w2>0 ? 'inset(0 0 '+(w2*100)+'% 0)' : 'none';
+
+  // ---------- Beat 3 ----------
+  const b3=$('#b3');
+  b3.style.visibility = t>=T2[0]-0.01 && t< T3[1]+0.01 ? 'visible':'hidden';
+  const e3=outC(seg(t,6.35,7.0));
+  $('#b3 .eyebrow').style.opacity=e3;
+  const h3=outC(seg(t,6.4,7.1));
+  $('#b3 h2').style.opacity=h3; $('#b3 h2').style.transform='translateY('+lerp(26,0,h3)+'px)';
+  const tf=ioQ(seg(t,6.9,9.25));
+  $('#b3 .trackFill').style.transform='scaleX('+tf+')';
+  const centers=[200,460,720,980];
+  ['#s1','#s2','#s3','#s4'].forEach((s,i)=>{
+    const st=6.75+i*0.62;
+    const q=outC(seg(t,st,st+0.6));
+    const el=$(s);
+    el.style.opacity=q; el.style.transform='translateY('+lerp(40,0,q)+'px) scale('+lerp(.86,1,q)+')';
+    const ring=el.querySelector('.ring');
+    const rq=outC(seg(t,st+0.1,st+0.7));
+    ring.style.opacity=rq; ring.style.transform='scale('+lerp(1.25,1,rq)+')';
+  });
+  const w3=ioQ(seg(t,T3[0],T3[1]));
+  // diagonal wipe revealing beat 4
+  b3.style.clipPath = w3>0 ? 'polygon(0 0, '+(100-w3*130)+'% 0, '+(130-w3*130)+'% 100%, 0 100%)' : 'none';
+
+  // ---------- Beat 4 ----------
+  const b4=$('#b4');
+  b4.style.visibility = t>=T3[0]-0.01 && t< T4[1]+0.01 ? 'visible':'hidden';
+  const e4=outC(seg(t,9.95,10.55));
+  $('#b4 .eyebrow').style.opacity=e4;
+  const h4=outC(seg(t,10.0,10.6));
+  $('#b4 h2').style.opacity=h4; $('#b4 h2').style.transform='translateY('+lerp(24,0,h4)+'px)';
+  ['#f1','#f2','#f3','#f4'].forEach((s,i)=>{
+    const st=10.1+i*0.2;
+    const q=outC(seg(t,st,st+0.65));
+    const el=$(s);
+    el.style.opacity=q; el.style.transform='translateY('+lerp(60,0,q)+'px)';
+    const tq=outC(seg(t,st+0.25,st+0.8));
+    el.querySelector('.top').style.transform='scaleX('+tq+')';
+    const vq=outC(seg(t,st+0.15,st+0.75));
+    const v=el.querySelector('.v'); v.style.opacity=vq; v.style.transform='translateY('+lerp(18,0,vq)+'px)';
+  });
+  // count-up on 1933? keep static for legibility
+  const w4=ioQ(seg(t,T4[0],T4[1]));
+  b4.style.clipPath = w4>0 ? 'inset('+(w4*100)+'% 0 0 0)' : 'none';
+
+  // ---------- Beat 5 ----------
+  const b5=$('#b5');
+  b5.style.visibility = t>=T4[0]-0.01 ? 'visible':'hidden';
+  const lg=outC(seg(t,12.7,13.45));
+  $('#b5 .logo').style.opacity=lg; $('#b5 .logo').style.transform='scale('+lerp(.9,1,lg)+')';
+  const hh=outC(seg(t,12.85,13.6));
+  $('#b5 h2').style.opacity=hh; $('#b5 h2').style.transform='translateY('+lerp(30,0,hh)+'px) scale('+lerp(.96,1,hh)+')';
+  const r5=outC(seg(t,13.05,13.7));
+  $('#b5 .rule b').style.transform='scaleX('+r5+')';
+  const sh=seg(t,13.75,14.6);
+  const shi=$('#b5 .rule i');
+  shi.style.left=lerp(-70,210,sh)+'px'; shi.style.opacity=(sh>0&&sh<1)?1:0;
+  const pn=outC(seg(t,13.15,13.85));
+  $('#b5 .phone').style.opacity=pn; $('#b5 .phone').style.transform='translateY('+lerp(22,0,pn)+'px)';
+  const wb=outC(seg(t,13.3,14.0));
+  $('#b5 .web').style.opacity=wb; $('#b5 .web').style.transform='translateY('+lerp(18,0,wb)+'px)';
+  const lb=outC(seg(t,12.6,13.6));
+  $('#b5 .leftbar').style.transform='scaleY('+lb+')'; $('#b5 .leftbar').style.transformOrigin='top';
+  $('#b5 .rightbar').style.transform='scaleY('+lb+')'; $('#b5 .rightbar').style.transformOrigin='bottom';
+};
+window.seek(0);
+</script></body></html>
